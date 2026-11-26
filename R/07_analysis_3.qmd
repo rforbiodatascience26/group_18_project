@@ -102,21 +102,17 @@ We are therefore no sure that we can only look at lesions when comparing lesion 
 tRYING TO COMPARE ALL A TONCE:
 
 ```{r}
-data_long |>
-  semijoin(top_var_gene 
-          
-           )
-```
 
-```{r}
+dist_genes <- top_var_gene|>
+  distinct(Gene), join_by(Gene)
+
+
+dist_genes <- top_var_gene|>
+  distinct(Gene), join_by(Gene)
+
+# create two checks and control for bothx
 data_long |>
-  filter(Tissue == "Lesion")|>
-  semi_join(top_var_genes |> distinct(Gene), join_by(Gene)) |>
-    ggplot(aes(x = Lesion_type, y = Expression, colour = Lesion_type)) +
-    geom_jitter(width = 0.15, height = 0) +
-    facet_wrap(~ Gene, scales = "free_y") +
-      theme_bw() +
-    theme(axis.text.x = element_blank())
+  semijoin(dist_genes) |>
 ```
 
 `{# test area} data_long |>   filter(!is.na(Lesion_subtype)) |>   distinct(Lesion_subtype)`
