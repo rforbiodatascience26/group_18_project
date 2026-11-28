@@ -26,6 +26,8 @@ This project analyses and visualizes a large dataset containing gene expression 
 
 ## Declaration of AI Use
 
-For parts of this project, AI (Claude Opus 5.5, medium effort) has been used as a sparring partner for idea generation, like what would be relevant to investigate in this data set.
+For parts of this project, AI (Claude Opus 5.5, medium effort; Gemini) has been used as a sparring partner for idea generation, like what would be relevant to investigate in this data set.
 
-Rather than generating code, it has been used to suggest tidyverse functions that could achieve a specified task. It has also been used for troubleshooting when code doesn't perform like it was supposed to, and suggested functions like `all.equal` to investegate if changing the code has changed the tibble.
+Rather than generating code, it has been used to suggest tidyverse functions that could achieve a specified task. It has also been used for troubleshooting when code doesn't perform like it was supposed to, and suggested functions like `all.equal` to investigate if changing the code has changed the tibble.
+
+AI has also been used to give an overview of the endometriosis disease as well as an overview of the top genes found in the analysis to make relevant terminology easier to understand. This overview has then been fact-checked with research papers. AI has not been used for more in-depth research about endometriosis and the related genes.
