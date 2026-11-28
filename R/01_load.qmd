@@ -29,8 +29,8 @@ url <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE141nnn/GSE141549/suppl/GSE141
 
 destfile <- "data/_raw/batchCN_array_combined.gz"
 
-# Only downloading if a file is missing
-if (  all(file.exists(here(destfile))) ) {
+# Only downloading if file is missing
+if ( !file.exists(here(destfile)) ) {
   download.file(url = url, 
                 destfile = here(destfile),
                 method = "libcurl",
