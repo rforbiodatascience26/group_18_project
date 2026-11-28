@@ -1,0 +1,28 @@
+ ,Control,Patient,Overall
+,(N=62),(N=330),(N=392)
+Tissue,,,
+  Endometrium,38 (61.3%),101 (30.6%),139 (35.5%)
+  Peritoneum,24 (38.7%),37 (11.2%),61 (15.6%)
+  Lesion,0 (0%),192 (58.2%),192 (49.0%)
+Lesion_type,,,
+  Deep infiltrating,0 (0%),88 (26.7%),88 (22.4%)
+  Ovarian endometrioma,0 (0%),28 (8.5%),28 (7.1%)
+  Peritoneal lesion,0 (0%),76 (23.0%),76 (19.4%)
+  Missing,62 (100%),138 (41.8%),200 (51.0%)
+Lesion_subtype,,,
+  Black,0 (0%),27 (8.2%),27 (6.9%)
+  Bladder,0 (0%),3 (0.9%),3 (0.8%)
+  Intestinal,0 (0%),37 (11.2%),37 (9.4%)
+  Rectovaginal,0 (0%),22 (6.7%),22 (5.6%)
+  Red,0 (0%),27 (8.2%),27 (6.9%)
+  Sacrouterine ligament unknown,0 (0%),26 (7.9%),26 (6.6%)
+  White,0 (0%),22 (6.7%),22 (5.6%)
+  Missing,62 (100%),166 (50.3%),228 (58.2%)
+Plot_group,,,
+  Control endometrium,38 (61.3%),0 (0%),38 (9.7%)
+  Control peritoneum,24 (38.7%),0 (0%),24 (6.1%)
+  Deep infiltrating,0 (0%),88 (26.7%),88 (22.4%)
+  Ovarian endometrioma,0 (0%),28 (8.5%),28 (7.1%)
+  Patient endometrium,0 (0%),101 (30.6%),101 (25.8%)
+  Patient peritoneum,0 (0%),37 (11.2%),37 (9.4%)
+  Peritoneal lesion,0 (0%),76 (23.0%),76 (19.4%)
