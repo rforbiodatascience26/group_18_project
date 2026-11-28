@@ -2,7 +2,7 @@
 
 Project repository for Group 18
 
-# Project Contributors
+## Project Contributors
 
 s245934 - lunoidT\
 s245049 - iskalbo-hash\
@@ -10,24 +10,22 @@ s245807 - MayaGram\
 s233966 - He-Her0\
 s244321 - AlishaGoandal
 
-# Link to presentation
+## Link to presentation
 
 TBD
 
-# How to retrieve the data
+## How to retrieve the data
 
-TBD
+Simply run R/00_all.qmd or R/01_load.qmd.
 
-( information about data. might not be final in readme but another place? )
+Run R/00_all.qmd to execute all scripts.
 
-The data contains data regarding differentially expressed genes in the endometrium and endometriosis lesions. It contains mRNA expression information from 115 patients and 53 controls.
+## Content
 
-Endometriosis types: Ovarian endometrioma, peritoneal endometriosis lesion, and deep infiltrating lesion also different endometriosis lesion types
+This project analyses and visualizes a large dataset containing gene expression from persons with and without endometriosis. It contains mRNA expression information from 115 patients and 53 controls. Samples were taken from different tissues and lesion types.
 
-transcriptomic data
+## Declaration of AI Use
 
-When the data is cleaned we have:
+For parts of this project, AI (Claude Opus 5.5, medium effort) has been used as a sparring partner for idea generation, like what would be relevant to investigate in this data set.
 
-392 samples per gene.
-
-19746 genes per sample.
+Rather than generating code, it has been used to suggest tidyverse functions that could achieve a specified task. It has also been used for troubleshooting when code doesn't perform like it was supposed to, and suggested functions like `all.equal` to investegate if changing the code has changed the tibble.
