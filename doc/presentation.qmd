@@ -15,19 +15,21 @@ editor: visual
 
 ::::: columns
 ::: {.column width="50%"}
+![](images/uterus.jpg){style="max-height: 35vh; width: auto;"}
 **Background**:
 
 -   Endometriosis is a chronic, inflammatory, estrogen-driven disease
 -   Lesions (endometrium-like tissue) grow outside of the uterus.
 -   The cause of endometriosis is unknown
 
-**Aim**:
-
--   We aimed to identify differences in gene expression profiles for endometrium, peritoneum and lesion tissue for endometriosis patients and compare them to healthy tissue gene profiles.
 :::
 
 ::: {.column width="50%"}
-![Uterus](images/uterus.jpg){style="max-height: 45vh; width: auto;"} ![Peritoneum](images/peritoneum.jpg){style="max-height: 55vh; width: auto;"}
+![](images/peritoneum.jpg){style="max-height: 35vh; width: auto;"}
+
+**Aim**:
+
+-   We aimed to identify differences in gene expression profiles for endometrium, peritoneum and lesion tissue for endometriosis patients and compare them to healthy tissue gene profiles.
 :::
 :::::
 
@@ -46,16 +48,13 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ::::: columns
 ::: {.column width="50%"}
-![](images/04_tissue_dist.png){style="max-height: 55vh; width: auto;"}
-![](images/04_gene_sd_histogram.png){style="max-height: 40vh; width: auto;"}
-
+![](images/04_tissue_dist.png){style="max-height: 55vh; width: auto;"} ![](images/04_gene_sd_histogram.png){style="max-height: 40vh; width: auto;"}
 :::
 
 ::: {.column width="50%"}
- ![](images/04_mean_expression_across_samples.png){width="541"}
+![](images/04_mean_expression_across_samples.png){width="541"}
 :::
 :::::
-
 
 ## Analysis 1 - Plotting - 1/2
 
