@@ -58,7 +58,7 @@ Pie chart function.
 
 ```{r}
 pie_maker <- function(data) {
-  ggplot(data, aes(
+  temp_plot <- ggplot(data, aes(
     x = "",
     y = n,
     fill = Significance)) +
@@ -70,6 +70,7 @@ pie_maker <- function(data) {
     coord_polar("y",
                 start = 0) +
     theme_void()
+  temp_plot
 }
 ```
 
@@ -104,11 +105,17 @@ peri_lesion_summary
 ```
 
 ```{r}
-pie_maker(peri_lesion_summary) +
+peri_lesion_plot <- pie_maker(peri_lesion_summary) +
   labs(
     title = "Significant difference between control and patient",
-    subtitle = "Peritoneal lesions"
-  )
+    subtitle = "Peritoneal lesions") 
+peri_lesion_plot
+  
+ggsave(here("results/06_peri_lesion_summary.png"),
+       plot = peri_lesion_plot,
+       width = 8,
+       height = 6,
+       dpi = 300)
 ```
 
 #### Peritoneum tissue
@@ -136,11 +143,18 @@ peri_summary
 ```
 
 ```{r}
-pie_maker(peri_summary) +
+peri_plot <- pie_maker(peri_summary) +
   labs(
     title = "Significant difference between control and patient",
     subtitle = "Peritoneum tissue"
   )
+peri_plot
+
+ggsave(here("results/06_peri_summary.png"),
+       plot = peri_plot,
+       width = 8,
+       height = 6,
+       dpi = 300)
 ```
 
 #### Endometrium tissue
@@ -168,11 +182,18 @@ endo_summary
 ```
 
 ```{r}
-pie_maker(endo_summary) +
+endo_plot <- pie_maker(endo_summary) +
   labs(
     title = "Significant difference between control and patient",
     subtitle = "Endometrium tissue"
   )
+endo_plot
+
+ggsave(here("results/06_endo_summary.png"),
+       plot = endo_plot,
+       width = 8,
+       height = 6,
+       dpi = 300)
 ```
 
 #### Ovarian endometrioma
@@ -199,11 +220,18 @@ OE_lesion_long_summary
 ```
 
 ```{r}
-pie_maker(OE_lesion_long_summary) +
+OE_lesion_long_plot <- pie_maker(OE_lesion_long_summary) +
   labs(
     title = "Significant difference between control and patient",
     subtitle = "Ovarian endometrioma lesions"
   )
+OE_lesion_long_plot
+
+ggsave(here("results/06_OE_lesion_long_summary.png"),
+       plot = OE_lesion_long_plot,
+       width = 8,
+       height = 6,
+       dpi = 300)
 ```
 
 #### Deep infiltrating
@@ -230,9 +258,16 @@ DI_lesion_long_summary
 ```
 
 ```{r}
-pie_maker(DI_lesion_long_summary) +
+DI_lesion_long_plot <- pie_maker(DI_lesion_long_summary) +
   labs(
     title = "Significant difference between control and patient",
     subtitle = "Deep infiltrating lesions"
   )
+DI_lesion_long_plot
+
+ggsave(here("results/06_DI_lesion_long_summary.png"),
+       plot = DI_lesion_long_plot,
+       width = 8,
+       height = 6,
+       dpi = 300)
 ```
