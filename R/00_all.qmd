@@ -17,40 +17,31 @@ library("here")
 library("readxl")
 library("knitr")
 library("broom")
-library("table1")
+library(ggplot2)
 ```
 
 ## Run program
 
-Run entire project by running this entire file.
+Run entire project by running this file.
 
 ## Code
 
-Only running files if their output file hasn't been created.
-
 ```{r}
-if (!file.exists(here("data/01_batchCN_array_combined_load.tsv"))) {
-  source(purl(here("R/01_load.qmd"),
-              output = tempfile(fileext = ".R"),
-              quiet = TRUE))
-}
-
+source(purl(here("R/01_load.qmd"),
+            output = tempfile(fileext = ".R"),
+            quiet = TRUE))
 ```
 
 ```{r}
-if (!file.exists(here("data/02_dat_clean.tsv"))) {
-  source(purl(here("R/02_clean.qmd"),
-              output = tempfile(fileext = ".R"),
-              quiet = TRUE)) 
-}
+source(purl(here("R/02_clean.qmd"),
+            output = tempfile(fileext = ".R"),
+            quiet = TRUE))
 ```
 
 ```{r}
-if (!file.exists(here("data/03_aug.tsv"))) {
-  source(purl(here("R/03_augment.qmd"),
-              output = tempfile(fileext = ".R"),
-              quiet = TRUE)) 
-}
+source(purl(here("R/03_augment.qmd"),
+            output = tempfile(fileext = ".R"),
+            quiet = TRUE))
 ```
 
 ```{r}
