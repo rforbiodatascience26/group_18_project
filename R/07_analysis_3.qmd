@@ -59,6 +59,24 @@ sd_table
 Select the top 10 genes with the largest difference where patietns vary more than control groups and plot their expression for each group .
 
 ```{r}
+  labs(title = "Distribution of relative expression across all genes",
+       subtitle = "Mean relative expression per gene in patients (PE vs. CE, PP vs. CP)",
+       x = "Mean fold change",
+       y = "Number of genes") +
+  scale_fill_manual(values = group_colors) +
+  theme_bw() +
+  theme(legend.position = "none")
+
+rel_expr_all_hist
+
+ggsave(here("results/05_rel_expr_all_genes_hist_back_transformed.png"),
+       plot = rel_expr_all_hist,
+       width = 12,
+       height = 6,
+       dpi = 300)
+```
+
+```{r}
 # top genes accordiing to standard deviation
 top_var_genes <- sd_table |>
   mutate(std_dev_diff = Patient - Control) |>  # only positive when patients vary more than controls
@@ -77,6 +95,8 @@ data_long |>
   geom_jitter(width = 0.15, 
               height = 0) + 
   facet_wrap(Tissue ~ Gene, scales = "free_y") +
+  labs(title = "Expression of the top 10 genes with higher spread in patients than controls",
+       subtitle = "Ranked by difference in standard deviation (patient - control) for each tissue") +
   theme_bw()
 ```
 
@@ -84,7 +104,7 @@ This further visualises that some patient groups vary more than their respective
 
 This goes against the two tendencies otherwise seen of either a spread-out dataset or a the a low expression in the controll groups. Why this is the case for this specific gene, is outside our biological knowledge but would be worth exploring perhaps by devling into whether or not a genotypic difference is to be expected.
 
-The data above still doesn't tell us anything about the lesions however. As the lesions are only present in patients, they can't be compared against a control counterpart. Investigating these would also be of interest in particular in comparison to their expression levels in perotonium and endometrium.
+The data above still doesn't tell us anything about the lesions however. As the lesions are only present in patients, they can't be compared against a control counterpart. Investigating these lesions for the same genes would also be of interest in particular in comparison to their expression levels in perotonium and endometrium.
 
 Luckily, we can look at another parameter, "lesion type", which we expect to be missing missing in both endometrium and peritoneum tissue samples. We double check this claim below to be 100% sure.
 
@@ -109,8 +129,12 @@ data_long |>
              colour = Lesion_type)) +
   geom_jitter(width = 0.15,
               height = 0) +
+labs(title = "Lesion expression of top 10 genes more variable in patients than controls",
+     subtitle = "Genes selected in endometrium and peritoneum, shown here in lesion samples only",
+     y = "Expression (log2)",
+     colour = "Lesion type") +
   facet_wrap(~ Gene, scales = "free_y") +
-  scale_x_discrete(labels = NULL) +
+  scale_x_discrete(labels = NULL) + # AI was used to help me get rid of labels here. 
   theme_bw()
 ```
 
@@ -123,6 +147,7 @@ data_long |>
   filter(Gene == "GSTT1") |>
   ggplot(aes(x = Expression)) +
   geom_histogram(bins = 50, fill = "Blue", colour = "Navy blue") +
+  labs(title = "Distribution of GSTT1 for each lesion type") +
   facet_wrap(~ Plot_group) +
   theme_bw()
 ```
@@ -132,16 +157,10 @@ These hisotgram show roughly two tops for all histograms aside fro patient perit
 ```{r}
 data_long |>
   ggplot(aes(x = Expression)) +
-  geom_histogram(bins = 80) +
+  geom_histogram(bins = 100) +
   facet_wrap(~ Tissue) +
-  theme_bw()
-```
-
-```{r}
-data_long |>
-  ggplot(aes(x = Expression)) +
-  geom_histogram(bins = 80) +
-  facet_wrap(~ Tissue) +
+  labs(title = "Distribution of expression values for all genes, by tissue",
+       x = "Expression (log2)") +
   theme_bw()
 ```
 
@@ -155,6 +174,10 @@ sd_table |>
   ggplot(aes(x = std_dev_diff)) +
   geom_histogram(bins = 100) +
   facet_wrap(~ Tissue) +
+  labs(title = "Difference in expression spread between patients and controls, all genes",
+       subtitle = "Positive values -> more variable in patients than in control groups \nNegative values -> more variable in control groups than in patients",
+       x = "SD difference (patient - control)",
+       y = "Count") +
   theme_bw()
 ```
 
