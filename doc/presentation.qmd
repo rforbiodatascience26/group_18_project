@@ -15,13 +15,11 @@ editor: visual
 
 ::::: columns
 ::: {.column width="50%"}
-![](images/uterus.jpg){style="max-height: 35vh; width: auto;"}
-**Background**:
+![](images/uterus.jpg){style="max-height: 35vh; width: auto;"} **Background**:
 
--   Endometriosis is a chronic, inflammatory, estrogen-driven disease
--   Lesions (endometrium-like tissue) grow outside of the uterus.
--   The cause of endometriosis is unknown
-
+- Endometriosis is a chronic, inflammatory, estrogen-driven disease
+- Lesions (endometrium-like tissue) grow outside of the uterus.
+- The cause of endometriosis is unknown
 :::
 
 ::: {.column width="50%"}
@@ -29,7 +27,7 @@ editor: visual
 
 **Aim**:
 
--   We aimed to identify differences in gene expression profiles for endometrium, peritoneum and lesion tissue for endometriosis patients and compare them to healthy tissue gene profiles.
+- We aimed to identify differences in gene expression profiles for endometrium, peritoneum and lesion tissue for endometriosis patients and compare them to healthy tissue gene profiles.
 :::
 :::::
 
@@ -37,12 +35,12 @@ editor: visual
 
 EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~28,000 probes across 330 patient samples and 62 control samples.
 
--   **From probes to samples:** Average expression of probes mapping to the same gene and tissue
--   **Tidying & augmenting:** Reshaped to samples as rows, genes as variables; added clinical/tissue labels (patient/control, tissue type, lesion type)
--   **Analysis pipeline:**
-    -   1: Computed control-relative expression and found the genes most different from controls
-    -   2: Found out if the difference was significant
-    -   3: Looked at the spread
+- **From probes to samples:** Average expression of probes mapping to the same gene and tissue
+- **Tidying & augmenting:** Reshaped to samples as rows, genes as variables; added clinical/tissue labels (patient/control, tissue type, lesion type)
+- **Analysis pipeline:**
+  - 1: Computed control-relative expression and found the genes most different from controls
+  - 2: Found out if the difference was significant
+  - 3: Looked at the spread
 
 ## Describe
 
@@ -56,19 +54,64 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 :::
 :::::
 
-## Analysis 1 - Plotting - 1/2
+## Analysis 1 - Plotting Patients vs. controls
 
-**Relative expression = sample expression − mean of the controls**
+::::: columns
+::: {.column width="65%"}
 
--   Patients vs. controls (CE vs PE and CP vs PP)
--   Lesions vs. control endometrium
--   Top 10 genes for each comparison
--   Plots
-    -   Histogram
-    -   Barcharts
-    -   Boxplots, shown in grid plots with `facet_wrap()`, one panel per gene
+**Log2 fold change = sample expression − mean of the controls**
 
-## Analysis 1 - Plotting - 2/2
+- Histogram: log2 fold change of all genes.
+
+  - Result: sharp peak at 0, slight right skew
+
+- Top 10 genes barchart (`slice_max`):
+
+  - Endometrium 9 up, 1 down
+  
+  - Peritoneum: all 10 down
+
+- Box plot: each top gene across all groups (`facet_wrap`)
+
+  - Result: Patients are between control and lesions
+:::
+
+::: {.column width="35%"}
+![](../results/05_rel_expr_all_genes_hist.png){style="max-height: 20vh;"}
+
+![](../results/05_rel_expr_bar.png){style="max-height: 20vh;"}
+:::
+:::::
+
+![](../results/05_top10_endo_grid.png){style="max-height: 30vh;"} ![](../results/05_top10_peri_grid.png){style="max-height: 30vh;"}
+
+## Analysis 1 - Plotting Lesions vs. control endometrium
+
+::::: columns
+::: {.column width="65%"}
+**Log2 fold change = lesion expression − mean of control endometrium**
+
+- Histogram: log2 fold change of all genes
+
+  - Result: Sharp peak at 0, longer tails, right skew
+
+- Top 10 genes barchart (`slice_max`):
+
+  - Result: All upregulated, except 2 ovarial lesions genes 
+
+- Box plot: each top gene across all groups (`facet_wrap`)
+
+  - Result: Overall lesion gene expression is more similar to peritoneum than to endometrium
+:::
+
+::: {.column width="35%"}
+![](../results/05_lesion_all_genes_hist.png){style="max-height: 20vh;"}
+
+![](../results/05_lesion_bar.png){style="max-height: 20vh;"}
+:::
+:::::
+
+![](../results/05_top10_peritoneal_lesion_grid.png){style="max-height: 28vh;"} ![](../results/05_top10_ovarian_lesion_grid.png){style="max-height: 28vh;"} ![](../results/05_top10_deep_lesion_grid.png){style="max-height: 28vh;"}
 
 ## Analysis 2 - Statistical analysis
 
@@ -80,6 +123,6 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ```{=html}
 <style>
-.reveal .slides { font-size: 28px; }
+.reveal .slides { font-size: 24px; }
 </style>
 ```
