@@ -50,30 +50,12 @@ Prepare for std_devs for plotting
 # shouldn't run more than once. therefore seperate coding block
 sd_table <- sd_table |> 
   pivot_wider(names_from = Group, values_from = std_dev)
-```
-
-```{r}
 sd_table
 ```
 
 Select the top 10 genes with the largest difference where patietns vary more than control groups and plot their expression for each group .
 
 ```{r}
-  labs(title = "Distribution of relative expression across all genes",
-       subtitle = "Mean relative expression per gene in patients (PE vs. CE, PP vs. CP)",
-       x = "Mean fold change",
-       y = "Number of genes") +
-  scale_fill_manual(values = group_colors) +
-  theme_bw() +
-  theme(legend.position = "none")
-
-rel_expr_all_hist
-
-ggsave(here("results/05_rel_expr_all_genes_hist_back_transformed.png"),
-       plot = rel_expr_all_hist,
-       width = 12,
-       height = 6,
-       dpi = 300)
 ```
 
 ```{r}
@@ -96,8 +78,13 @@ data_long |>
               height = 0) + 
   facet_wrap(Tissue ~ Gene, scales = "free_y") +
   labs(title = "Expression of the top 10 genes with higher spread in patients than controls",
-       subtitle = "Ranked by difference in standard deviation (patient - control) for each tissue") +
-  theme_bw()
+       subtitle = "Ranked by difference in standard deviation (patient - control) for each tissue",
+       y = "Expression (log2)") +
+  theme_bw() 
+
+ggsave(here("results/07_top_var_genes_control_vs_patient.png"),
+       width = 12,
+       height = 6)
 ```
 
 This further visualises that some patient groups vary more than their respective control group counter parts. It however also highlights an interesting gene - GSTT1 in peretonium - which isn't just signficiant in terms of differences in spread but also in terms of the direction of displacement.
@@ -136,6 +123,10 @@ labs(title = "Lesion expression of top 10 genes more variable in patients than c
   facet_wrap(~ Gene, scales = "free_y") +
   scale_x_discrete(labels = NULL) + # AI was used to help me get rid of labels here. 
   theme_bw()
+
+ggsave(here("results/07_top_var_genes_lesion_type.png"),
+       width = 12,
+       height = 6)
 ```
 
 These diagrams show differing cases both inter- and entercategorically in terms of tissues. For example PCP4 is seen to be much more expressed in deep infiltrating lesions than in ovarian endometrioma. Generally overian endometrioma seems tio follow endometrium and perotoneal lesions follow peritonium as to be expected, whereas other tendencies are harder to spot. As an example, AMRH2 is shown to be highly expressed only in ovarian endometrioma, whereas PCP4 is highly expressed in both deep infiltrating lesions and peritoneal lesions. We assume that this reflects anatomic differences rather than contamination, as different genes of course play varying roles across different types of skin tissue as they partake in differing biological processes.
@@ -150,6 +141,10 @@ data_long |>
   labs(title = "Distribution of GSTT1 for each lesion type") +
   facet_wrap(~ Plot_group) +
   theme_bw()
+
+ggsave(here("results/07_gstt1_histogram.png"),
+       width = 12,
+       height = 6)
 ```
 
 These hisotgram show roughly two tops for all histograms aside fro patient peritonium rather than schew or symmetry. This made us interested in the general schew of all genes which we then investigated
@@ -162,6 +157,10 @@ data_long |>
   labs(title = "Distribution of expression values for all genes, by tissue",
        x = "Expression (log2)") +
   theme_bw()
+
+ggsave(here("results/07_expression_distribution_all_genes.png"),
+       width = 12,
+       height = 6)
 ```
 
 The general tendency however is a consistant and noticable right-schew, meaning that few genes have high expression levels.
@@ -179,6 +178,11 @@ sd_table |>
        x = "SD difference (patient - control)",
        y = "Count") +
   theme_bw()
+
+
+ggsave(here("results/07_sd_diff_distribution.png"),
+       width = 12,
+       height = 6)
 ```
 
 This shows that although there are rare exceptions - investigated before - most genes vary equally in patients and control groups for both endometrium and peritoneum, as the vast majority of genes are centered around 0 - meaning minor differences in standard deviation for patients and control groups.
