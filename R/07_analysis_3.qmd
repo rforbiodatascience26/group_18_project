@@ -62,7 +62,10 @@ Select the top 10 genes with the largest difference where patietns vary more tha
 # top genes accordiing to standard deviation
 top_var_genes <- sd_table |>
   mutate(std_dev_diff = Patient - Control) |>  # only positive when patients vary more than controls
-  group_by(Tissue) 
+  group_by(Tissue) |>
+  slice_max(std_dev_diff, n = 10) |>
+  ungroup()
+
 
 # combining into ont table beofre comparing groups
 data_long |>        
@@ -77,13 +80,13 @@ data_long |>
   theme_bw()
 ```
 
-This is interesting! One gene - GSTT1 in peretonium - isn't just signficiant in terms of differences in spread but also in terms of the direction of displacement. This goes against the two tendencies otherwise seen of either a spread-out dataset or a the a low expression in the controll groups. Why this is the case for this specific gene, is outside our biological knowledge but would be worth exploring perhaps by devling into whether or not a genotypic difference is to be expected.
+This further visualises that some patient groups vary more than their respective control group counter parts. It however also highlights an interesting gene - GSTT1 in peretonium - which isn't just signficiant in terms of differences in spread but also in terms of the direction of displacement.
 
-The data above still doesn't tell us anything about the leisures however. As these don't have control groups we can't compare them against patients. We can however look at another parameter, "leisure type", which we expect to be abundant in both other endometrium and peritoneum. We double check below to be sure
+This goes against the two tendencies otherwise seen of either a spread-out dataset or a the a low expression in the controll groups. Why this is the case for this specific gene, is outside our biological knowledge but would be worth exploring perhaps by devling into whether or not a genotypic difference is to be expected.
 
-```{r}
-top_var_genes
-```
+The data above still doesn't tell us anything about the lesions however, as these don't have control groups we can't compare them against patients. Investigating these would also be of interest in particular in comparison to their expression levels in perotonium and endometrium.
+
+Luckily, we can look at another parameter, "lesion type", which we expect to be abundant in both other endometrium and peritoneum. We double check this claim below to be 100% sure.
 
 ```{r}
 data_aug |> count(Tissue, Tissue_type, Lesion_type, Plot_group)
@@ -95,53 +98,43 @@ As the peritoneum isn't to be seen and page 2 doesn't work i filtered for those 
 data_aug |> count(Tissue, Tissue_type, Lesion_type, Plot_group) |> filter(Tissue == "Peritoneum")
 ```
 
-We are therefore now sure that we can only look at lesions when comparing lesion types
+As all the Lesion_type values were found to be leisure-specific, we are now sure that we can only look at lesions when comparing lesion types
 
 ```{r}
-data_long |>        
-  semi_join(top_var_genes, join_by(Gene, Tissue)) |>
-  ggplot(aes(
-    x = Group,
-    y = Expression,
-    colour = lesion_type)) +
+data_long |>
+  filter(Tissue == "Lesion") |>
+  semi_join(top_var_genes |> distinct(Gene), join_by(Gene)) |>
+  ggplot(aes(x = Lesion_type, 
+             y = Expression, 
+             colour = Lesion_type)) +
   geom_jitter(width = 0.15,
-              height = 0) + 
-  facet_wrap(Tissue ~ Gene, scales = "free_y") +
+              height = 0) +
+  facet_wrap(~ Gene, scales = "free_y") +
+  scale_x_discrete(labels = NULL) +
   theme_bw()
 ```
+
+These diagrams show differing cases both inter- and entercategorically in terms of tissues. For example PCP4 is seen to be much more expressed in deep infiltrating lesions than in ovarian endometrioma
 
 The gene which stood out the most continues to be GSTT1 so we made a histogram to investigate the divergence from earlier furhter.
 
 ```{r}
 data_long |>
   filter(Gene == "GSTT1") |>
-  ggplot(aes(x = Expression)) +
-  geom_histogram(bins = 50) +
+  ggplot(aes
+         (x = Expression)) +
+  geom_histogram(bins = , fill = "Blue", colour = "Navy blue") +
   facet_wrap(~ Plot_group) +
   theme_bw()
 ```
 
-Attempt at heatmap ... not sure if it worked or if it can be used but it's my attempt to show that i care about this course lmao. any ideas group??
-
-```{r}
-data_long |>
-  semi_join(top_var_genes, join_by(Gene, Tissue)) |>
-  ggplot(aes(x = factor(Sample),
-             y = Gene,
-             fill = Expression)) +
-  geom_tile() +
-  facet_wrap(~ Tissue, scales = "free") +
-  scale_x_discrete(labels = NULL) +
-  theme_bw()
-```
-
-Finally, we created a histogram of the distribution of the standard deviations for all genes to try and deduce if the initial diagrams show a general trend in terms of distriburion or our scope with the top genes was too narrow
+Finally, we created a histogram of the distribution of the standard deviations for all genes to try and deduce if the initial diagrams show a general trend in terms of distriburion or our scope with the top genes was too narrow to play a significant role
 
 ```{r}
 sd_table |>
   mutate(std_dev_diff = Patient - Control) |>
   ggplot(aes(x = std_dev_diff)) +
-  geom_histogram(bins = 100) +
+  geom_histogram(bins = 80) +
   facet_wrap(~ Tissue) +
   theme_bw()
 ```
