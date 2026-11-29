@@ -8,11 +8,9 @@ editor: visual
 
 inputfile: 02_dat_clean.tsv outputfile(s):
 
-The core idea is to investigate if the dataset genes where the expression varies more for patient groups than for the control groups, or other subdivisions may play a role in the dataset. This wouldn't necessarily hint at contamination but could indicate that some factors are worth taking into account and exploring more. To avoid cluttered data, the jitter position was chosen.
-
-The course question here is whether or not patients vary more than controls? We've calculated the standard deviation per gene per group with summarise(sdt_dev = sd(Expression)) and plotted patient std_dev against control std_dev. Genes where patients are much more variable might point to subgroups of patients whether that'd be contamination or just disease subtypes, or responses to treatment. We analyzed the standard deviations for the seperate groups before then looking at the actual values with geom_jitter() to try to gather see whether they really split into groups The subsequent additions to the analysis were added along the way based on these initial jitter plots.
-
 ## Data analysis
+
+We want to investigate whether the data spread varies across subdivisions such as group, lesion type, etc. to see if these subdivisions may play a noticable role in the overall spread of the genes. Even though there are large differences in dataset sizes (330 vs 62 for patient vs control group for instance),
 
 To prepare for plotting we convert to long data. The data is filtered later on as seen in data analysis 1
 
@@ -54,9 +52,6 @@ sd_table
 ```
 
 Select the top 10 genes with the largest difference where patietns vary more than control groups and plot their expression for each group .
-
-```{r}
-```
 
 ```{r}
 # top genes accordiing to standard deviation
@@ -147,7 +142,7 @@ ggsave(here("results/07_gstt1_histogram.png"),
        height = 6)
 ```
 
-These hisotgram show roughly two tops for all histograms aside fro patient peritonium rather than schew or symmetry. This made us interested in the general schew of all genes which we then investigated
+Even with hese hisotgram show roughly two tops for all histograms aside fro patient peritonium rather than schew or symmetry. Here in particular, it's especially worth noting thath it's the proportion of low samples that is worth noting rather than the amount due to the low sample size. The gene made us interested in the general schew of all genes which we then investigated.
 
 ```{r}
 data_long |>
