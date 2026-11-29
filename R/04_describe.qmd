@@ -19,7 +19,7 @@ library("table1")
 ## Load files
 
 ```{r}
-data_aug <- read_tsv(here("data/03_dat_aug.tsv"))
+data_aug <- read_tsv(here("data/03_dat_aug.tsv")) 
 data_long <- read_tsv(here("data/03_dat_long.tsv"))
 ```
 
@@ -39,25 +39,62 @@ overview_table |>
   write_csv(here("results/table1.csv"))
 ```
 
+Before we begin, we would like to change the order of the tissue types.
+
+```{r}
+data_aug <- data_aug |> 
+  mutate(
+    Plot_group = factor(
+      Plot_group,
+      levels = c(
+        "Control endometrium",
+        "Patient endometrium",
+        "Control peritoneum",
+        "Patient peritoneum",
+        "Ovarian endometrioma",
+        "Deep infiltrating",
+        "Peritoneal lesion"
+      )
+    )
+  )
+
+data_long <- data_long |> 
+  mutate(
+    Plot_group = factor(
+      Plot_group,
+      levels = c(
+        "Control endometrium",
+        "Patient endometrium",
+        "Control peritoneum",
+        "Patient peritoneum",
+        "Ovarian endometrioma",
+        "Deep infiltrating",
+        "Peritoneal lesion"
+      )
+    )
+  )
+```
+
 In this graph we show the numbers of sample to each tissue type. We see that for tissue patient endometrium the amount of sample is much bigger
 
 ```{r}
 tissue_dist <- data_aug |>
   count(Plot_group) |>
-  mutate(
-    Plot_group = factor(Plot_group,
-                        levels = c("Control endometrium", "Patient endometrium", "Control peritoneum", "Patient peritoneum","Ovarian endometrioma", "Deep infiltrating", "Peritoneal lesion"))
-  ) |> 
   ggplot(aes(x = Plot_group, y = n, fill = Plot_group)) +
   geom_col(width = 0.6, show.legend = FALSE) +
-  theme_classic() +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
   scale_fill_manual(values = c(
     "blue", "blue",
     "red", "red",
-    "coral", "purple", "goldenrod"
+    "purple", "purple", "purple"
   )) +
+  theme_classic(base_size = 14) +
   theme(
-    axis.text.x = element_text(angle = 45, hjust = 1)
+    plot.title = element_text(size = 17, face = "bold"),
+    axis.title.x = element_text(size = 14, face = "bold"),
+    axis.title.y = element_text(size = 14, face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 12, color = "black"),
+    axis.text.y = element_text(size = 12, color = "black")
   ) +
   labs(
     title = "Sample distribution across tissue types",
@@ -79,10 +116,6 @@ Here is a boxplot matched with the previous graph of amount of sample in each ti
 ```{r}
 sample_stats <- data_long |>
   group_by(Sample, Plot_group) |>
-   mutate(
-    Plot_group = factor(Plot_group,
-                        levels = c("Control endometrium", "Patient endometrium", "Control peritoneum", "Patient peritoneum","Ovarian endometrioma", "Deep infiltrating", "Peritoneal lesion"))
-  ) |> 
   summarise(
     Mean_expression = mean(Expression),
     SD_expression = sd(Expression),
@@ -94,7 +127,9 @@ mean_expression_across_samples <- sample_stats |>
   geom_jitter(width = 0.15, alpha = 0.4) +
   theme_classic() +
   theme(
-    axis.text.x = element_text(angle = 45, hjust = 1)
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 12, color = "black"),
+    plot.title = element_text(size = 17, face = "bold"),
+    axis.title.y = element_text(size = 14, face = "bold")
   ) +
   labs(
     title = "Mean gene expression across samples",
@@ -106,6 +141,8 @@ ggsave(here("results/04_mean_expression_across_samples.png"),
        width = 8,
        height = 6,
        dpi = 300)
+
+mean_expression_across_samples
 
 ```
 
@@ -135,6 +172,8 @@ gene_sd_tissue <- data_long |>
 head(gene_sd_tissue)
 ```
 
+axis.
+
 ```{r}
 gene_sd_histogram <- gene_sd_tissue |>
   ggplot(aes(x = SD)) +
@@ -143,7 +182,13 @@ gene_sd_histogram <- gene_sd_tissue |>
     fill = "blue",
     color = "white"
   ) +
+  coord_cartesian(xlim = c(0, 1)) +
   theme_classic() +
+  theme(
+    axis.text.x = element_text(size = 12, color = "black"),
+    plot.title = element_text(size = 17, face = "bold"),
+    axis.title.y = element_text(size = 14, face = "bold")
+  ) +
   labs(
     title = "Distribution of within-tissue gene expression variability",
     x = "Standard deviation",
@@ -154,6 +199,8 @@ ggsave(here("results/04_gene_sd_histogram.png"),
        width = 8,
        height = 6,
        dpi = 300)
+
+gene_sd_histogram
 ```
 
 we see here that the standard deviation is right-skewed - this shows that the SD of the gene expression in different tissues is little, however there is still some gene expression in some tissues where the SD values are almost 1.5
