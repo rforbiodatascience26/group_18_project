@@ -75,6 +75,17 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 ## Analysis 3
 
 ## Results and discussion - 1/2
+Endometrium: Similar patient/control expression. Top upregulated genes are: 
+- Smooth muscle proteins: MYH11, PDLIM3, ACTG2
+- Stromal/fibroblast: PTGIS, SFRP2, ASPN
+- Proinflammatory + vascular dysfunction genes: C7, PTGIS, PDLIM3
+
+Lesions vs. control endometrium: Large upregulation of the above genes
+
+Patient peritoneum genes (LPL, SCD, LEP, THRSP, GPD1, GPAM, PLIN1, G0S2, MRAP)
+- Related to fat cells and metabolism are downregulated compared to control 
+- Likely artificial due to higher fat content in control sampling
+
 
 ## Results and discussion - 2/2
 
