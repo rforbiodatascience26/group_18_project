@@ -10,6 +10,7 @@ input file: 03_dat_aug.tsv\
 output files: results/05_rel_expr_all_genes_hist.png, results/05_rel_expr_all_genes_hist_back_transformed.png, results/05_rel_expr_bar.png, results/05_top10_endo_grid.png, results/05_top10_peri_grid.png, results/05_lesion_all_genes_hist.png, results/05_lesion_all_genes_hist_back_transformed.png, results/05_lesion_bar.png, results/05_top10_peritoneal_lesion_grid.png, results/05_top10_ovarian_lesion_grid.png, results/05_top10_deep_lesion_grid.png
 
 ## Loading the libraries and data
+
 Loading the libraries
 
 ```{r}
@@ -30,7 +31,8 @@ data_aug <- read_tsv(here("data/03_dat_aug.tsv")) |>
 
 #long format: one row per sample per gene
 data_long <- data_aug |>
-  pivot_longer(cols = -c(Sample, Tissue_type, Group, Tissue, Lesion_type, Lesion_subtype, Plot_group),
+  pivot_longer(cols = -c(Sample, Tissue_type, Group, Tissue,
+                         Lesion_type, Lesion_subtype, Plot_group),
                names_to = "Gene",
                values_to = "Expression")
 
@@ -41,17 +43,17 @@ data_long
 ```
 
 Defining colors for the plots
+
 ```{r}
-#same colours as the describe file, for consistency
-group_colors <- c("Endometrium"          = "blue",
-                  "Control endometrium"  = "blue",
-                  "Patient endometrium"  = "blue",
-                  "Peritoneum"           = "red",
-                  "Control peritoneum"   = "red",
-                  "Patient peritoneum"   = "red",
-                  "Ovarian endometrioma" = "coral",
-                  "Deep infiltrating"    = "purple",
-                  "Peritoneal lesion"    = "goldenrod")
+group_colors <- c("Endometrium"          = "blue1",
+                  "Control endometrium"  = "blue4",
+                  "Patient endometrium"  = "blue3",
+                  "Peritoneum"           = "red1",
+                  "Control peritoneum"   = "red4",
+                  "Patient peritoneum"   = "red3",
+                  "Ovarian endometrioma" = "green4",
+                  "Deep infiltrating"    = "purple3",
+                  "Peritoneal lesion"    = "orange3")
 ```
 
 ## Plot 1: Patient vs. control in endometrium and peritoneum
@@ -63,20 +65,26 @@ Calculating relative expression for endometrium and peritoneum samples, and find
 Relative expression = expression minus the control mean of the same tissue (CE for endometrium, CP for peritoneum).
 
 ```{r}
-#subtract the CE mean from endometrium samples and the CP mean from peritoneum samples
-rel_expr <- data_long |>
-  filter(Tissue != "Lesion") |>
+#relative expression vs. CE and vs. CP for all samples
+rel_expr_ce <- data_long |>
   group_by(Gene) |>
-  mutate(Rel_expr = case_when(
-    Tissue == "Endometrium" ~ Expression - mean(if_else(Tissue_type == "CE", Expression, NA), na.rm = TRUE),
-    Tissue == "Peritoneum"  ~ Expression - mean(if_else(Tissue_type == "CP", Expression, NA), na.rm = TRUE))) |>
+  mutate(Rel_expr = Expression - mean(if_else(Tissue_type == "CE", Expression, NA), na.rm = TRUE)) |>
+  ungroup()
+
+rel_expr_cp <- data_long |>
+  group_by(Gene) |>
+  mutate(Rel_expr = Expression - mean(if_else(Tissue_type == "CP", Expression, NA), na.rm = TRUE)) |>
   ungroup()
 
 #mean change per gene in patients, for every gene
-rel_expr_means <- rel_expr |>
+rel_expr_means <- bind_rows(rel_expr_ce |>
+                              filter(Tissue == "Endometrium"),
+                            rel_expr_cp |>
+                              filter(Tissue == "Peritoneum")) |>
   filter(Group == "Patient") |>
   group_by(Tissue, Gene) |>
-  summarise(Mean_rel_expr = mean(Rel_expr, na.rm = TRUE),
+  summarise(Mean_rel_expr = mean(Rel_expr,
+                                 na.rm = TRUE),
             .groups = "drop")
 
 #the 10 biggest changes (up or down) per tissue
@@ -87,19 +95,12 @@ rel_expr_top10 <- rel_expr_means |>
   mutate(Gene = fct_reorder(Gene, Mean_rel_expr))
 
 #defining the top 10 genes, used for the plots
-top10_endo_genes <- rel_expr_top10 |> filter(Tissue == "Endometrium") |> pull(Gene) 
-top10_peri_genes <- rel_expr_top10 |> filter(Tissue == "Peritoneum") |> pull(Gene) 
-
-#relative expression vs. CE and vs. CP for all samples, used in the boxplots
-rel_expr_ce <- data_long |>
-  group_by(Gene) |>
-  mutate(Rel_expr = Expression - mean(if_else(Tissue_type == "CE", Expression, NA), na.rm = TRUE)) |>
-  ungroup()
-
-rel_expr_cp <- data_long |>
-  group_by(Gene) |>
-  mutate(Rel_expr = Expression - mean(if_else(Tissue_type == "CP", Expression, NA), na.rm = TRUE)) |>
-  ungroup()
+top10_endo_genes <- rel_expr_top10 |>
+  filter(Tissue == "Endometrium") |> 
+  pull(Gene) 
+top10_peri_genes <- rel_expr_top10 |> 
+  filter(Tissue == "Peritoneum") |> 
+  pull(Gene) 
 
 top10_endo_genes
 top10_peri_genes
@@ -125,7 +126,9 @@ rel_expr_all_hist <- rel_expr_means |>
        y = "Number of genes") +
   scale_fill_manual(values = group_colors) +
   theme_bw() +
-  theme(legend.position = "none")
+  theme(legend.position = "none",
+        plot.title = element_text(size = 18),
+        strip.text = element_text(size = 14))
 
 rel_expr_all_hist
 
@@ -191,7 +194,11 @@ rel_expr_bar <- rel_expr_top10 |>
   scale_fill_manual(values = group_colors) +
   theme_bw() +
   theme(legend.position = "none",
-        axis.text.x = element_text(angle = 45, hjust = 1))
+        axis.text.x = element_text(angle = 45,
+                                   hjust = 1,
+                                   size = 12),
+        plot.title = element_text(size = 18),
+        strip.text = element_text(size = 14))
 
 rel_expr_bar
 
@@ -227,8 +234,11 @@ endo_plot <- rel_expr_ce |>
        y = "Log2 fold change vs. CE") +
   scale_fill_manual(values = group_colors) +
   theme_bw() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1),
-        legend.position = "bottom")
+  theme(axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.position = "bottom",
+        plot.title = element_text(size = 18),
+        strip.text = element_text(size = 14))
 
 endo_plot
 
@@ -263,8 +273,11 @@ peri_plot <- rel_expr_cp |>
        y = "Log2 fold change vs. CP") +
   scale_fill_manual(values = group_colors) +
   theme_bw() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1),
-        legend.position = "bottom")
+  theme(axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.position = "bottom",
+        plot.title = element_text(size = 18),
+        strip.text = element_text(size = 14))
 
 peri_plot
 
@@ -297,9 +310,15 @@ lesion_top10 <- lesion_means |>
   mutate(Gene = fct_reorder(Gene, Mean_rel_expr))
 
 #defining the top 10 genes for each lesion type, used for the plots
-top10_peritoneal_genes <- lesion_top10 |> filter(Lesion_type == "Peritoneal lesion") |> pull(Gene) 
-top10_ovarian_genes    <- lesion_top10 |> filter(Lesion_type == "Ovarian endometrioma") |> pull(Gene) 
-top10_deep_genes       <- lesion_top10 |> filter(Lesion_type == "Deep infiltrating") |> pull(Gene)
+top10_peritoneal_genes <- lesion_top10 |> 
+  filter(Lesion_type == "Peritoneal lesion") |> 
+  pull(Gene) 
+top10_ovarian_genes    <- lesion_top10 |> 
+  filter(Lesion_type == "Ovarian endometrioma") |> 
+  pull(Gene) 
+top10_deep_genes       <- lesion_top10 |> 
+  filter(Lesion_type == "Deep infiltrating") |> 
+  pull(Gene)
 
 top10_peritoneal_genes
 top10_ovarian_genes
@@ -326,7 +345,9 @@ lesion_all_hist <- lesion_means |>
        y = "Number of genes") +
   scale_fill_manual(values = group_colors) +
   theme_bw() +
-  theme(legend.position = "none")
+  theme(legend.position = "none",
+        plot.title = element_text(size = 18),
+        strip.text = element_text(size = 14))
 
 lesion_all_hist
 
@@ -391,7 +412,11 @@ lesion_bar <- lesion_top10 |>
   scale_fill_manual(values = group_colors) +
   theme_bw() +
   theme(legend.position = "none",
-        axis.text.x = element_text(angle = 45, hjust = 1))
+        axis.text.x = element_text(angle = 45,
+                                   hjust = 1,
+                                   size = 12),
+        plot.title = element_text(size = 18),
+        strip.text = element_text(size = 14))
 
 lesion_bar
 
@@ -424,8 +449,11 @@ peritoneal_plot <- rel_expr_ce |>
        y = "Log2 fold change vs. CE") +
   scale_fill_manual(values = group_colors) +
   theme_bw() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1),
-        legend.position = "bottom")
+  theme(axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.position = "bottom",
+        plot.title = element_text(size = 18),
+        strip.text = element_text(size = 14))
 
 peritoneal_plot
 
@@ -458,8 +486,11 @@ ovarian_plot <- rel_expr_ce |>
        y = "Log2 fold change vs. CE") +
   scale_fill_manual(values = group_colors) +
   theme_bw() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1),
-        legend.position = "bottom")
+  theme(axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.position = "bottom",
+        plot.title = element_text(size = 18),
+        strip.text = element_text(size = 14))
 
 ovarian_plot
 
@@ -492,8 +523,11 @@ deep_plot <- rel_expr_ce |>
        y = "Log2 fold change vs. CE") +
   scale_fill_manual(values = group_colors) +
   theme_bw() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1),
-        legend.position = "bottom")
+  theme(axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.position = "bottom",
+        plot.title = element_text(size = 18),
+        strip.text = element_text(size = 14))
 
 deep_plot
 
