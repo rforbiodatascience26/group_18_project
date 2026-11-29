@@ -42,16 +42,16 @@ data_long
 
 Defining colors for the plots
 ```{r}
-#same colours as 04_describe
-group_colors <- c("Control endometrium"  = "blue",
+#same colours as the describe file, for consistency
+group_colors <- c("Endometrium"          = "blue",
+                  "Control endometrium"  = "blue",
                   "Patient endometrium"  = "blue",
+                  "Peritoneum"           = "red",
                   "Control peritoneum"   = "red",
                   "Patient peritoneum"   = "red",
                   "Ovarian endometrioma" = "coral",
                   "Deep infiltrating"    = "purple",
-                  "Peritoneal lesion"    = "goldenrod",
-                  "Endometrium"          = "blue",
-                  "Peritoneum"           = "red")
+                  "Peritoneal lesion"    = "goldenrod")
 ```
 
 ## Plot 1: Patient vs. control in endometrium and peritoneum
