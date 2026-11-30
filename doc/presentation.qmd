@@ -22,9 +22,15 @@ editor: visual
 
 **Background**:
 
+<<<<<<< HEAD
+- Endometriosis is a chronic, inflammatory, estrogen-driven disease
+- Lesions (endometrium-like tissue) grow outside of the uterus.
+- The cause of endometriosis is unknown [^1]
+=======
 -   Endometriosis is a chronic, inflammatory, estrogen-driven disease
 -   Lesions (endometrium-like tissue) grow outside of the uterus.
 -   The cause of endometriosis is unknown [^1]
+>>>>>>> 834ae11a061d74863818339192ce1255adcb36d4
 :::
 
 ::: {.column width="50%"}
@@ -32,7 +38,7 @@ editor: visual
 
 **Aim**:
 
--   We aimed to identify differences in gene expression profiles for endometrium, peritoneum and lesion tissue for endometriosis patients and compare them to healthy tissue gene profiles.
+- We aimed to identify differences in gene expression profiles for endometrium, peritoneum and lesion tissue for endometriosis patients and compare them to healthy tissue gene profiles.
 :::
 :::::
 
@@ -42,12 +48,21 @@ editor: visual
 
 EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~28,000 probes across 330 patient samples and 62 control samples.
 
+<<<<<<< HEAD
+- **From probes to samples:** Average expression of probes mapping to the same gene and tissue
+- **Tidying & augmenting:** Reshaped to samples as rows, genes as variables; added clinical/tissue labels (patient/control, tissue type, lesion type)
+- **Analysis pipeline:**
+  - 1: Computed control-relative expression and found the genes most different from controls
+  - 2: Found out if the difference was significant
+  - 3\. Looked at the spread for standard deviations in relation to subdivisions
+=======
 -   **From probes to samples:** Average expression of probes mapping to the same gene and tissue
 -   **Tidying & augmenting:** Reshaped to samples as rows, genes as variables; added clinical/tissue labels (patient/control, tissue type, lesion type)
 -   **Analysis pipeline:**
     -   1: Computed control-relative expression and found the genes most different from controls
     -   2: Found out if the difference was significant
     -   3: Looked at the spread for standard deviations in relation to subdivisions
+>>>>>>> 834ae11a061d74863818339192ce1255adcb36d4
 
 ## Describe
 
@@ -67,18 +82,18 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 ::: {.column width="55%" style="font-size: 32px;"}
 **Log2 fold change = sample expression - mean of controls**
 
--   Histogram:
+- Histogram:
 
-    -   Result: Sharp peak at 0, right skew for endometrium, left skew for peritoneum
+  - Result: Sharp peak at 0, right skew for endometrium, left skew for peritoneum
 
--   Top 10 genes barchart:
+- Top 10 genes barchart:
 
-    -   Endometrium -\> 9 genes went up
-    -   Peritoneum -\> 10 genes went down
+  - Endometrium -\> 9 genes went up
+  - Peritoneum -\> 10 genes went down
 
--   Box plots:
+- Box plots:
 
-    -   Result: Patients are between control and lesions
+  - Result: Patients are between control and lesions
 :::
 
 ::: {.column width="45%" style="text-align: right;"}
@@ -96,17 +111,17 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 ::: {.column width="55%" style="font-size: 32px;"}
 **Log2 fold change = lesion expression - mean of CE**
 
--   Histogram:
+- Histogram:
 
-    -   Result: Sharp peak at 0, right skew, longer tails
+  - Result: Sharp peak at 0, right skew, longer tails
 
--   Top 10 genes barchart:
+- Top 10 genes barchart:
 
-    -   Result: All upregulated, except 2. C7, MYH11 and PDLIM3 reoccured in all 3 lesions
+  - Result: All upregulated, except 2. C7, MYH11 and PDLIM3 reoccured in all 3 lesions
 
--   Box plots:
+- Box plots:
 
-    -   Result: Overall lesion gene expression is more similar to peritoneum than to endometrium
+  - Result: Overall lesion gene expression is more similar to peritoneum than to endometrium
 :::
 
 ::: {.column width="45%" style="text-align: right;"}
@@ -120,28 +135,50 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ## Analysis 2 - Statistical analysis
 
-![](../results/06_DI_lesion_long_summary.png){.column-margin fig-align="left" width="600"} ![](../results/06_endo_summary.png){.column-margin fig-align="left" width="600"} ![](../results/06_peri_summary.png){.column-margin fig-align="left" width="600"}
+- Investigating genes with the largest difference in mean gene expression between patients and controls
+- Distribution of significant and non-significant differences in mean expression across tissues.
 
-![](../results/PAEP.png){.column-margin fig-align="left" width="1000"}
+::::: columns
+::: {.column width="50%"}
+![](../results/06_endo_summary.png){height="350px"}
+:::
 
+<<<<<<< HEAD
+::: {.column width="50%"}
+![](../results/06_peri_summary.png){height="350px"}
+:::
+:::::
+
+::::: columns
+::: {.column width="50%"}
+![](../results/06_DI_lesion_long_summary.png){height="350px"}
+:::
+
+::: {.column width="50%"}
+![Endometrium: Mean difference of gene expression between control and patient with significance.](../results/PAEP.png){width="673"}
+:::
+:::::
+
+=======
+>>>>>>> 834ae11a061d74863818339192ce1255adcb36d4
 ## Analysis 3 part 1 - When patients vary more than controls
 
 Spread of standard deviations shows differences not necessarily seen by looking at the mean.
 
--   Investigating genes where the standard deviation is greater for patients than for controls
+- Investigating genes where the spread for the standard deviation is greater for patients than for controls
 
 ::::: columns
 ::: {.column width="50%"}
 ![](../results/07_top_3_var_genes_control_vs_patient.png){height="45vh"}
 
--   Varying differences between patients and controls
--   Noticeable expression for GSTT1 with it being the only high expression in the selection of data
+- Varying differences between patients and controls
+- Noticeable expression for GSTT1 with it being the only high expression in the selection of data
 :::
 
 ::: {.column width="50%"}
 ![](../results/07_top_3_var_genes_lesion_type.png){height="45vh"}
 
--   The same genes differ by lesion type, e.g. PI16 low in ovarian endometrioma
+- The same genes differ by lesion type, e.g. PI16 low in ovarian endometrioma
 :::
 :::::
 
@@ -153,8 +190,13 @@ Looking further into GSTT1 vs other genes...
 ::: {.column width="50%"}
 ![](../results/07_gstt1_histogram.png){height="45vh"}
 
+<<<<<<< HEAD
+- GSTT1 is the only top gene (in terms of standard deviation) that is highly expressed in controls. The larger spread in patients comes from a few patients with much lower expression.
+- It turns out low regulation IS in fact suspected to be a potential of endometriosis link
+=======
 -   GSTT1 is the only top gene (in terms of standard deviation) that is highly expressed in controls. The larger spread in patients comes from a few patients with much lower expression.
 -   It turns out low regulation IS in fact suspected to be a potential of endometriosis link
+>>>>>>> 834ae11a061d74863818339192ce1255adcb36d4
 
 Zhu, H., et al. (2014). Null genotypes of GSTM1 and GSTT1 and endometriosis risk: a meta-analysis of 25 case-control studies. PloS One, 9(9), e106761. PubMed Central. https://doi.org/10.1371/journal.pone.0106761\],
 :::
@@ -164,7 +206,7 @@ Zhu, H., et al. (2014). Null genotypes of GSTM1 and GSTT1 and endometriosis risk
 
 ![](../results/07_sd_diff_distribution.png){height="30vh"}
 
--   The top genes are rare exceptions
+- The top genes are rare exceptions
 :::
 :::::
 
@@ -186,15 +228,38 @@ In lesions, the same significant genes show up with much larger fold changes.
 
 Patient peritoneum genes (LPL, SCD, LEP, THRSP, GPD1, GPAM, PLIN1, G0S2)
 
--   Related to fat cells and metabolism are downregulated compared to control
+- Related to fat cells and metabolism are downregulated compared to control
 
+<<<<<<< HEAD
+- Likely artificial due to higher fat content in control sampling [^2]
+=======
 -   Likely artificial due to higher fat content in control sampling [^2]
+>>>>>>> 834ae11a061d74863818339192ce1255adcb36d4
 
 [^2]: Information about different genes were found on genBank (https://www.ncbi.nlm.nih.gov/genbank/) by searching on the specific gene symbols.
 
 ## Results and discussion - 2/2
 
+:::: {.columns}
+
+::: {.column width="45%"}
+
+- Accuracy
+
+  - Grouping subtypes of lesion
+
+  - Dependence of data: Averaging probes, samples from from same patients
+
+- Conclusion
+
+  - Help in diagnostics and research
+:::
+
+::: {.column width="55%"}
 ![](../results/04_table1.png){.column-margin fig-align="left" width="949"}
+:::
+
+::::
 
 ```{=html}
 <style>
