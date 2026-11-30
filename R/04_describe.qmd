@@ -6,7 +6,7 @@ editor: visual
 
 ## Intention
 
-This file looks closer into the disctriptive data part were we look into now data is and if it fair to use it for data analysis.
+This section focuses on the descriptive analysis of the data, where we examine the characteristics and distribution of the dataset to assess its quality and determine whether it is suitable for further analysis.
 
 ## Libraries
 
@@ -19,13 +19,13 @@ library("table1")
 ## Load files
 
 ```{r}
-data_aug <- read_tsv(here("data/03_dat_aug.tsv")) 
+data_aug <- read_tsv(here("data/03_dat_aug.tsv"))
 data_long <- read_tsv(here("data/03_dat_long.tsv"))
 ```
 
 ## Investigating
 
-We first make a table1 to give an overview of our data and the samples in it
+We first create Table 1 to provide an overview of our dataset and the samples included in the analysis.
 
 ```{r}
 overview_table <- data_aug |>
@@ -39,62 +39,25 @@ overview_table |>
   write_csv(here("results/table1.csv"))
 ```
 
-Before we begin, we would like to change the order of the tissue types.
-
-```{r}
-data_aug <- data_aug |> 
-  mutate(
-    Plot_group = factor(
-      Plot_group,
-      levels = c(
-        "Control endometrium",
-        "Patient endometrium",
-        "Control peritoneum",
-        "Patient peritoneum",
-        "Ovarian endometrioma",
-        "Deep infiltrating",
-        "Peritoneal lesion"
-      )
-    )
-  )
-
-data_long <- data_long |> 
-  mutate(
-    Plot_group = factor(
-      Plot_group,
-      levels = c(
-        "Control endometrium",
-        "Patient endometrium",
-        "Control peritoneum",
-        "Patient peritoneum",
-        "Ovarian endometrioma",
-        "Deep infiltrating",
-        "Peritoneal lesion"
-      )
-    )
-  )
-```
-
-In this graph we show the numbers of sample to each tissue type. We see that for tissue patient endometrium the amount of sample is much bigger
+This graph shows the number of samples for each tissue type. We can see that the number of samples from the patient's endometrium is considerably higher than the number of samples from the patient's peritoneum, indicating an uneven distribution of samples across the two tissue types.
 
 ```{r}
 tissue_dist <- data_aug |>
   count(Plot_group) |>
+  mutate(
+    Plot_group = factor(Plot_group,
+                        levels = c("Control endometrium", "Patient endometrium", "Control peritoneum", "Patient peritoneum","Ovarian endometrioma", "Deep infiltrating", "Peritoneal lesion"))
+  ) |> 
   ggplot(aes(x = Plot_group, y = n, fill = Plot_group)) +
   geom_col(width = 0.6, show.legend = FALSE) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  theme_classic() +
   scale_fill_manual(values = c(
     "blue", "blue",
     "red", "red",
-    "purple", "purple", "purple"
+    "coral", "purple", "goldenrod"
   )) +
-  theme_classic(base_size = 14) +
   theme(
-    plot.title = element_text(size = 17, face = "bold"),
-    axis.title.x = element_text(size = 14, face = "bold"),
-    axis.title.y = element_text(size = 14, face = "bold"),
-    axis.text.x = element_text(angle = 45, hjust = 1, size = 12, color = "black"),
-    axis.text.y = element_text(size = 12, color = "black")
+    axis.text.x = element_text(angle = 45, hjust = 1)
   ) +
   labs(
     title = "Sample distribution across tissue types",
@@ -111,11 +74,15 @@ ggsave(here("results/04_tissue_dist.png"),
 tissue_dist
 ```
 
-Here is a boxplot matched with the previous graph of amount of sample in each tissue. we see here that even though it is a nice boxplot for tissue DiEB there is only three observation so data analysis on this point is not a good idea.
+The boxplot shows the mean gene expression across all genes in each tissue type. The mean expression is approximately the same across the different tissue types, which supports the reliability and consistency of our data. The graph also displays the individual samples, which appear to be evenly distributed, with relatively few outliers.
 
 ```{r}
 sample_stats <- data_long |>
   group_by(Sample, Plot_group) |>
+   mutate(
+    Plot_group = factor(Plot_group,
+                        levels = c("Control endometrium", "Patient endometrium", "Control peritoneum", "Patient peritoneum","Ovarian endometrioma", "Deep infiltrating", "Peritoneal lesion"))
+  ) |> 
   summarise(
     Mean_expression = mean(Expression),
     SD_expression = sd(Expression),
@@ -127,9 +94,7 @@ mean_expression_across_samples <- sample_stats |>
   geom_jitter(width = 0.15, alpha = 0.4) +
   theme_classic() +
   theme(
-    axis.text.x = element_text(angle = 45, hjust = 1, size = 12, color = "black"),
-    plot.title = element_text(size = 17, face = "bold"),
-    axis.title.y = element_text(size = 14, face = "bold")
+    axis.text.x = element_text(angle = 45, hjust = 1)
   ) +
   labs(
     title = "Mean gene expression across samples",
@@ -143,10 +108,9 @@ ggsave(here("results/04_mean_expression_across_samples.png"),
        dpi = 300)
 
 mean_expression_across_samples
-
 ```
 
-Investigating how many NA values in the dataset.
+We investigate the number of missing (NA) values in the dataset to assess data completeness and determine whether any missing values need to be handled before further analysis.
 
 ```{r}
 data_long |>
@@ -158,7 +122,9 @@ data_long |>
   )
 ```
 
-we want to see what the SD of gene expression within the differernt tissue types. We can assume that the expression of a gene varies for the tissue type so what is important here is to see if the SD of the gene in the specific tissue is little.
+We cleaned the data by removing missing (NA) values in the cleaned dataset. As shown in the output, there are no remaining NA values, confirming that our previous cleaning process was successful and that the data is now ready for analysis.
+
+We want to investigate the standard deviation (SD) of gene expression within each tissue type. We assume that gene expression can vary between different tissue types. Therefore, it is important to examine whether the SD for each gene within a specific tissue type is relatively low. A low SD indicates that gene expression is consistent across samples from the same tissue type.
 
 ```{r}
 gene_sd_tissue <- data_long |>
@@ -169,10 +135,9 @@ gene_sd_tissue <- data_long |>
     Variance = var(Expression),
     .groups = "drop"
   )
-head(gene_sd_tissue)
+gene_sd_tissue |> 
+  slice_head()
 ```
-
-axis.
 
 ```{r}
 gene_sd_histogram <- gene_sd_tissue |>
@@ -182,13 +147,7 @@ gene_sd_histogram <- gene_sd_tissue |>
     fill = "blue",
     color = "white"
   ) +
-  coord_cartesian(xlim = c(0, 1)) +
   theme_classic() +
-  theme(
-    axis.text.x = element_text(size = 12, color = "black"),
-    plot.title = element_text(size = 17, face = "bold"),
-    axis.title.y = element_text(size = 14, face = "bold")
-  ) +
   labs(
     title = "Distribution of within-tissue gene expression variability",
     x = "Standard deviation",
@@ -203,4 +162,4 @@ ggsave(here("results/04_gene_sd_histogram.png"),
 gene_sd_histogram
 ```
 
-we see here that the standard deviation is right-skewed - this shows that the SD of the gene expression in different tissues is little, however there is still some gene expression in some tissues where the SD values are almost 1.5
+The distribution of the standard deviations is right-skewed, indicating that most genes have relatively low variation in expression across samples within each tissue type. However, a small number of genes show considerably higher variation, with SD values reaching approximately 1.5. This suggests that while gene expression is generally consistent within each tissue type, some genes display greater variability.
