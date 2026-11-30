@@ -64,8 +64,8 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 ## Analysis 1 - Plotting Patients vs. controls
 
 ::::: columns
-::: {.column width="60%"}
-**Log2 fold change = sample expression − mean of controls**
+::: {.column width="55%" style="font-size: 32px;"}
+**Log2 fold change = sample expression - mean of controls**
 
 -   Histogram:
 
@@ -76,25 +76,25 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
     -   Endometrium -\> 9 genes went up
     -   Peritoneum -\> 10 genes went down
 
--   Box plot:
+-   Box plots:
 
     -   Result: Patients are between control and lesions
 :::
 
-::: {.column width="40%"}
-![](../results/05_rel_expr_all_genes_hist.png){style="max-height: 22vh;"}
+::: {.column width="45%" style="text-align: right;"}
+![](../results/05_rel_expr_all_genes_hist.png){style="max-height: 210px;"}
 
-![](../results/05_rel_expr_bar.png){style="max-height: 22vh;"}
+![](../results/05_rel_expr_bar.png){style="max-height: 210px;"}
 :::
 :::::
 
-![](../results/05_top10_endo_grid.png){style="max-height: 30vh;"} ![](../results/05_top10_peri_grid.png){style="max-height: 30vh;"}
+![](../results/05_top10_endo_grid.png){style="max-height: 300px;"} ![](../results/05_top10_peri_grid.png){style="max-height: 300px;"}
 
 ## Analysis 1 - Plotting Lesions vs. control endometrium
 
 ::::: columns
-::: {.column width="60%"}
-**Log2 fold change = lesion expression − mean of CE**
+::: {.column width="55%" style="font-size: 32px;"}
+**Log2 fold change = lesion expression - mean of CE**
 
 -   Histogram:
 
@@ -104,19 +104,19 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
     -   Result: All upregulated, except 2. C7, MYH11 and PDLIM3 reoccured in all 3 lesions
 
--   Box plot
+-   Box plots:
 
     -   Result: Overall lesion gene expression is more similar to peritoneum than to endometrium
 :::
 
-::: {.column width="40%"}
-![](../results/05_lesion_all_genes_hist.png){style="max-height: 22vh;"}
+::: {.column width="45%" style="text-align: right;"}
+![](../results/05_lesion_all_genes_hist.png){style="max-height: 210px;"}
 
-![](../results/05_lesion_bar.png){style="max-height: 22vh;"}
+![](../results/05_lesion_bar.png){style="max-height: 210px;"}
 :::
 :::::
 
-![](../results/05_top10_peritoneal_lesion_grid.png){style="max-height: 28vh;"} ![](../results/05_top10_ovarian_lesion_grid.png){style="max-height: 28vh;"} ![](../results/05_top10_deep_lesion_grid.png){style="max-height: 28vh;"}
+![](../results/05_top10_peritoneal_lesion_grid.png){style="max-height: 300px;"} ![](../results/05_top10_ovarian_lesion_grid.png){style="max-height: 300px;"} ![](../results/05_top10_deep_lesion_grid.png){style="max-height: 300px;"}
 
 ## Analysis 2 - Statistical analysis
 
@@ -192,7 +192,7 @@ Patient peritoneum genes (LPL, SCD, LEP, THRSP, GPD1, GPAM, PLIN1, G0S2)
 
 ## Results and discussion - 2/2
 
-![](../results/table1.png){.column-margin fig-align="left" width="949"}
+![](../results/04_table1.png){.column-margin fig-align="left" width="949"}
 
 ```{=html}
 <style>

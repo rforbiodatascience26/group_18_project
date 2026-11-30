@@ -12,7 +12,7 @@ s244321 - AlishaGoandal
 
 ## Link to presentation
 
-<https://teaching.healthtech.dtu.dk/22100/rstudio6/files/projects/group_18_project/doc/presentation.html>
+<https://raw.githack.com/rforbiodatascience26/group_18_project/main/doc/presentation.html#/title-slide>
 
 ## How to retrieve the data
 
