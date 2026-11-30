@@ -75,6 +75,8 @@ pie_maker <- function(data) {
     scale_fill_manual(values = c("red3", "green4")) +
     theme_void() + 
     theme(
+      plot.title = element_text(size = 17),
+      plot.subtitle = element_text(size = 14),
       plot.background = element_rect(
         fill = "white", 
         color = FALSE
