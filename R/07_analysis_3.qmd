@@ -108,8 +108,8 @@ data_long |>
   theme_bw() 
 
 ggsave(here("results/07_top_10_var_genes_control_vs_patient.png"),
-       width = 24,
-       height = 12)
+       width = 8,
+       height = 5)
 ```
 
 This further visualises that some patient groups vary more than their respective control group counter parts. It however also highlights an interesting gene - GSTT1 in peretonium - which isn't just signficiant in terms of differences in spread but also in terms of the direction of displacement. It's worth noting that FOSB is the only gene that appears as a top gene in terms of standard deviation in both endometrium and peritoneum.
@@ -153,8 +153,8 @@ labs(title = "Lesion expression of top 10 genes more variable in patients than c
   theme_bw()
 
 ggsave(here("results/07_top_10_var_genes_lesion_type.png"),
-       width = 24,
-       height = 12)
+       width = 8,
+       height = 5)
 ```
 
 These diagrams show differing cases both inter- and entercategorically in terms of tissues. For example PCP4 is seen to be much more expressed in deep infiltrating lesions than in ovarian endometrioma. Generally overian endometrioma seems tio follow endometrium and perotoneal lesions follow peritonium as to be expected, whereas other tendencies are harder to spot. As an example, AMRH2 is shown to be highly expressed only in ovarian endometrioma, whereas PCP4 is highly expressed in both deep infiltrating lesions and peritoneal lesions. We assume that this reflects anatomic differences rather than contamination, as different genes of course play varying roles across different types of skin tissue as they partake in differing biological processes.
@@ -167,7 +167,7 @@ data_long |>
   ggplot(aes(x = Expression)) +
   geom_histogram(bins = 50, fill = "Blue", colour = "Navy blue") +
   labs(title = "Distribution of GSTT1 for each group",
-       x = "GSTT1 expression log(2)",
+       x = "GSTT1 expression (log2)",
        y = "Amount of samples") +
   facet_wrap(~ Plot_group) +
   theme_bw()
@@ -194,7 +194,7 @@ ggsave(here("results/07_expression_distribution_all_genes.png"),
        height = 6)
 ```
 
-The general tendency however is a consistant and noticable right-schew, meaning that few genes have high expression levels.
+The general tendency however is a consistent and noticeable right-schew, meaning that few genes have high expression levels.
 
 Finally, we created a histogram of the distribution of the standard deviations for all genes to try and deduce if the initial diagrams show a general trend in terms of distriburion or our scope with the top genes was too narrow to play a significant role
 
@@ -207,7 +207,7 @@ sd_table |>
   labs(title = "Difference in expression spread between patients and controls, all genes",
        subtitle = "Positive values -> more variable in patients than in control groups \nNegative values -> more variable in control groups than in patients",
        x = "SD difference (patient - control)",
-       y = "Amount of samples") +
+       y = "Amount of genes") +
   theme_bw()
 
 
@@ -285,8 +285,8 @@ data_long |>
   theme_bw() 
 
 ggsave(here("results/07_top_3_var_genes_control_vs_patient.png"),
-       width = 12,
-       height = 6)
+       width = 8,
+       height = 5)
 ```
 
 ```{r}
@@ -316,6 +316,6 @@ labs(title = "Lesion expression of top 3 genes more variable in patients than co
   theme_bw()
 
 ggsave(here("results/07_top_3_var_genes_lesion_type.png"),
-       width = 12,
-       height = 6)
+       width = 8,
+       height = 5)
 ```
