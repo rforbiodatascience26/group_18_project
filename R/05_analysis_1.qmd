@@ -24,15 +24,25 @@ Load the augmented data, arrange groups and make the data long (one row per samp
 #read data and fix the order of the groups so plots don't sort them alphabetically
 data_aug <- read_tsv(here("data/03_dat_aug.tsv")) |>
   mutate(Plot_group = fct_relevel(Plot_group,
-                                  "Control endometrium", "Patient endometrium",
-                                  "Control peritoneum", "Patient peritoneum",
-                                  "Peritoneal lesion", "Ovarian endometrioma",
-                                  "Deep infiltrating"))
+                                  "Control endometrium",
+                                  "Patient endometrium",
+                                  "Control peritoneum",
+                                  "Patient peritoneum",
+                                  "Peritoneal lesion",
+                                  "Ovarian endometrioma",
+                                  "Deep infiltrating"
+                                  )
+         )
 
 #long format: one row per sample per gene
 data_long <- data_aug |>
-  pivot_longer(cols = -c(Sample, Tissue_type, Group, Tissue,
-                         Lesion_type, Lesion_subtype, Plot_group),
+  pivot_longer(cols = -c(Sample, 
+                         Tissue_type, 
+                         Group, 
+                         Tissue,
+                         Lesion_type,
+                         Lesion_subtype,
+                         Plot_group),
                names_to = "Gene",
                values_to = "Expression")
 
@@ -119,6 +129,7 @@ rel_expr_all_hist <- rel_expr_means |>
                  alpha = 0.8) +
   geom_vline(xintercept = 0,
              linetype = "dashed") +
+  coord_cartesian(xlim = c(-0.7, 0.7)) +
   facet_wrap(~ Tissue) +
   labs(title = "Distribution of relative expression across all genes (log2 transformed data)",
        subtitle = "Mean relative expression per gene in patients (PE vs. CE, PP vs. CP)",
@@ -128,7 +139,15 @@ rel_expr_all_hist <- rel_expr_means |>
   theme_bw() +
   theme(legend.position = "none",
         plot.title = element_text(size = 18),
-        strip.text = element_text(size = 14))
+        strip.text = element_text(size = 14)) +
+  theme(
+    axis.text.x = element_text(size = 12, color = "black"),
+    plot.title = element_text(size = 17, face = "bold"),
+    plot.subtitle = element_text(size = 14),
+    axis.title.y = element_text(size = 14, face = "bold"),
+    axis.title.x = element_text(size = 14, face = "bold"),
+    strip.text = element_text(size = 15, face = "bold", color = "black")
+  ) 
 
 rel_expr_all_hist
 
@@ -157,9 +176,18 @@ rel_expr_all_hist <- rel_expr_means |>
        subtitle = "Mean relative expression per gene in patients (PE vs. CE, PP vs. CP)",
        x = "Mean fold change",
        y = "Number of genes") +
+  coord_cartesian(xlim = c(0.5, 1.5)) +
   scale_fill_manual(values = group_colors) +
   theme_bw() +
-  theme(legend.position = "none")
+  theme(legend.position = "none") +
+  theme(
+    axis.text.x = element_text(size = 12, color = "black"),
+    plot.title = element_text(size = 17, face = "bold"),
+    plot.subtitle = element_text(size = 14),
+    axis.title.y = element_text(size = 14, face = "bold"),
+    axis.title.x = element_text(size = 14, face = "bold"),
+    strip.text = element_text(size = 15, face = "bold", color = "black")
+  ) 
 
 rel_expr_all_hist
 
@@ -194,12 +222,11 @@ rel_expr_bar <- rel_expr_top10 |>
   scale_fill_manual(values = group_colors) +
   theme_bw() +
   theme(legend.position = "none",
-        axis.text.x = element_text(angle = 45,
-                                   hjust = 1,
-                                   size = 12),
-        plot.title = element_text(size = 18),
-        strip.text = element_text(size = 14))
-
+        axis.text.x = element_text(angle = 45, hjust = 1, size = 12, color = "black"),
+        plot.title = element_text(size = 18, face = "bold"),
+        axis.title.y = element_text(size = 17, face = "bold"),
+        plot.subtitle = element_text(size =14),
+        strip.text = element_text(size = 16, face = "bold"))
 rel_expr_bar
 
 ggsave(here("results/05_rel_expr_bar.png"),
@@ -237,8 +264,14 @@ endo_plot <- rel_expr_ce |>
   theme(axis.text.x = element_blank(),
         axis.ticks.x = element_blank(),
         legend.position = "bottom",
-        plot.title = element_text(size = 18),
-        strip.text = element_text(size = 14))
+        plot.title = element_text(size = 20, face = "bold"),
+        strip.text = element_text(size = 15),
+        axis.text.y = element_text(color = "black"),
+        axis.title.y = element_text(size = 18, face = "bold"),
+        legend.title = element_text(size = 16, face = "bold"),
+        legend.text = element_text(size = 14),
+        legend.key.size = unit(1.2, "cm")
+        )
 
 endo_plot
 
@@ -276,8 +309,14 @@ peri_plot <- rel_expr_cp |>
   theme(axis.text.x = element_blank(),
         axis.ticks.x = element_blank(),
         legend.position = "bottom",
-        plot.title = element_text(size = 18),
-        strip.text = element_text(size = 14))
+        plot.title = element_text(size = 20, face = "bold"),
+        strip.text = element_text(size = 15),
+        axis.text.y = element_text(color = "black"),
+        axis.title.y = element_text(size = 18, face = "bold"),
+        legend.title = element_text(size = 16, face = "bold"),
+        legend.text = element_text(size = 14),
+        legend.key.size = unit(1.2, "cm")
+        )
 
 peri_plot
 
@@ -344,10 +383,17 @@ lesion_all_hist <- lesion_means |>
        x = "Mean log2 fold change",
        y = "Number of genes") +
   scale_fill_manual(values = group_colors) +
+  coord_cartesian(xlim = c(-1.25, 1.25)) +
   theme_bw() +
   theme(legend.position = "none",
-        plot.title = element_text(size = 18),
-        strip.text = element_text(size = 14))
+        plot.title = element_text(size = 18, face = "bold"),
+        plot.subtitle  = element_text(size = 16),
+        strip.text = element_text(size = 15),
+        axis.title.y = element_text(size = 18, face = "bold"),
+        axis.title.x = element_text(size = 18, face = "bold"),
+        axis.text.y = element_text(color = "black"),
+        axis.text.x = element_text(color = "black"),
+        )
 
 lesion_all_hist
 
@@ -376,8 +422,17 @@ lesion_all_hist <- lesion_means |>
        x = "Mean fold change",
        y = "Number of genes") +
   scale_fill_manual(values = group_colors) +
+  coord_cartesian(xlim = c(0, 3.5)) +
   theme_bw() +
-  theme(legend.position = "none")
+  theme(legend.position = "none",
+        plot.title = element_text(size = 18, face = "bold"),
+        plot.subtitle  = element_text(size = 16),
+        strip.text = element_text(size = 15),
+        axis.title.y = element_text(size = 18, face = "bold"),
+        axis.title.x = element_text(size = 18, face = "bold"),
+        axis.text.y = element_text(color = "black"),
+        axis.text.x = element_text(color = "black"),
+        )
 
 lesion_all_hist
 
@@ -412,10 +467,10 @@ lesion_bar <- lesion_top10 |>
   scale_fill_manual(values = group_colors) +
   theme_bw() +
   theme(legend.position = "none",
-        axis.text.x = element_text(angle = 45,
-                                   hjust = 1,
-                                   size = 12),
-        plot.title = element_text(size = 18),
+        axis.text.x = element_text(angle = 45, hjust = 1, size = 12, color = "black"),
+        axis.text.y = element_text(color = "black", size = 10),
+        plot.title = element_text(size = 18, face = "bold"),
+        plot.subtitle = element_text(size = 16),
         strip.text = element_text(size = 14))
 
 lesion_bar
@@ -452,8 +507,14 @@ peritoneal_plot <- rel_expr_ce |>
   theme(axis.text.x = element_blank(),
         axis.ticks.x = element_blank(),
         legend.position = "bottom",
-        plot.title = element_text(size = 18),
-        strip.text = element_text(size = 14))
+        plot.title = element_text(size = 20, face = "bold"),
+        strip.text = element_text(size = 15),
+        axis.text.y = element_text(color = "black"),
+        axis.title.y = element_text(size = 18, face = "bold"),
+        legend.title = element_text(size = 16, face = "bold"),
+        legend.text = element_text(size = 14),
+        legend.key.size = unit(1.2, "cm")
+        )
 
 peritoneal_plot
 
@@ -489,8 +550,14 @@ ovarian_plot <- rel_expr_ce |>
   theme(axis.text.x = element_blank(),
         axis.ticks.x = element_blank(),
         legend.position = "bottom",
-        plot.title = element_text(size = 18),
-        strip.text = element_text(size = 14))
+        plot.title = element_text(size = 20, face = "bold"),
+        strip.text = element_text(size = 15),
+        axis.text.y = element_text(color = "black"),
+        axis.title.y = element_text(size = 18, face = "bold"),
+        legend.title = element_text(size = 16, face = "bold"),
+        legend.text = element_text(size = 14),
+        legend.key.size = unit(1.2, "cm")
+        )
 
 ovarian_plot
 
@@ -526,8 +593,14 @@ deep_plot <- rel_expr_ce |>
   theme(axis.text.x = element_blank(),
         axis.ticks.x = element_blank(),
         legend.position = "bottom",
-        plot.title = element_text(size = 18),
-        strip.text = element_text(size = 14))
+        plot.title = element_text(size = 20, face = "bold"),
+        strip.text = element_text(size = 15),
+        axis.text.y = element_text(color = "black"),
+        axis.title.y = element_text(size = 18, face = "bold"),
+        legend.title = element_text(size = 16, face = "bold"),
+        legend.text = element_text(size = 14),
+        legend.key.size = unit(1.2, "cm")
+        )
 
 deep_plot
 
