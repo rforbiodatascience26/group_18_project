@@ -15,7 +15,7 @@ editor: visual
 
 ::::: columns
 ::: {.column width="50%"}
-![](images/uterus.jpg){style="max-height: 55vh; width: auto;"}
+![](../results/uterus.jpg){style="max-height: 55vh; width: auto;"}
 
 **Background**:
 
@@ -23,8 +23,9 @@ editor: visual
 -   Lesions (endometrium-like tissue) grow outside of the uterus.
 -   The cause of endometriosis is unknown
 :::
+
 ::: {.column width="50%"}
-![](images/peritoneum.jpg){style="max-height: 50vh; width: auto;"}
+![](../results/peritoneum.jpg){style="max-height: 50vh; width: auto;"}
 
 **Aim**:
 
@@ -47,11 +48,11 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ::::: columns
 ::: {.column width="50%"}
-![](images/04_tissue_dist-01.png){style="max-height: 55vh; width: auto;"}
-![](images/04_gene_sd_histogram-01.png){style="max-height: 40vh; width: auto;"}
+![](../results/04_tissue_dist.png){style="max-height: 55vh; width: auto;"} ![](../results/04_gene_sd_histogram.png){style="max-height: 40vh; width: auto;"}
 :::
+
 ::: {.column width="50%"}
-![](images/04_mean_expression_across_samples-01.png){width="541"}
+![](../results/04_mean_expression_across_samples.png){style="max-height: 55vh; width: auto;"}
 :::
 :::::
 
@@ -119,11 +120,11 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ::::: columns
 ::: {.column width="50%"}
-![](images/07_top_var_genes_control_vs_patient.png){style="max-height: 60vh;"}
+![](../results/07_top_var_genes_control_vs_patient.png){style="max-height: 60vh;"}
 :::
 
 ::: {.column width="50%"}
-![](images/07_top_var_genes_lesion_type.png){style="max-height: 60vh;"}
+![](../results/07_top_var_genes_lesion_type.png){style="max-height: 60vh;"}
 :::
 :::::
 
@@ -131,13 +132,13 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ::::: columns
 ::: {.column width="50%"}
-![](images/07_gstt1_histogram.png)
+![](../results/07_gstt1_histogram.png)
 :::
 
 ::: {.column width="50%"}
-![](images/07_expression_distribution_all_genes-02.png)
+![](../results/07_expression_distribution_all_genes.png)
 
-![](images/07_sd_diff_distribution-01.png)
+![](../results/07_sd_diff_distribution.png)
 :::
 :::::
 
