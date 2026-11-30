@@ -25,7 +25,7 @@ data_long <- read_tsv(here("data/03_dat_long.tsv"))
 
 ## Investigating
 
-We first create Table 1 to provide an overview of our dataset and the samples included in the analysis.
+We first create Table 1 to provide an overview of our dataset and the samples included in the analysis..
 
 ```{r}
 overview_table <- data_aug |>
