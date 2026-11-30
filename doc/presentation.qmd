@@ -1,5 +1,5 @@
 ---
-title: "A relational database to identify differentially expressed genes in the endometrium and endometriosis lesions"
+title: "A relational database to identify differently expressed genes in the endometrium and endometriosis lesions"
 author: "Alisha, Isabella, Luna, Marius, Maya"
 title-slide-attributes:
   data-visibility: uncounted
@@ -8,8 +8,8 @@ format:
     embed-resources: true
     slide-number: true
     theme: dark
-    width: 1920
-    height: 1080
+    width: 1600
+    height: 900
     margin: 0.04
 editor: visual
 ---
@@ -45,7 +45,7 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 -   **Analysis pipeline:**
     -   1: Computed control-relative expression and found the genes most different from controls
     -   2: Found out if the difference was significant
-    -   3: Looked at the spread
+    -   3: Looked at the standard deviations in relation to subsivisions
 
 ## Describe
 
@@ -124,29 +124,47 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ## Analysis 3 part 1
 
+Spread of standard deviations shows differences not necessarily seen by looking at the mean.
+
+-   Investigating genes where the standard deviation is greater for patients than for controls
+
 ::::: columns
 ::: {.column width="50%"}
-![](../results/07_top_3_var_genes_control_vs_patient.png){height="60vh" style="max-"}
+![](../results/07_top_3_var_genes_control_vs_patient.png){height="45vh"}
+
+-   Varying differences between patients and controls
+-   Noticeable expression for GSTT1 with it being the only high expression in the selection of data
 :::
 
 ::: {.column width="50%"}
-![](../results/07_top_3_var_genes_lesion_type.png){height="60vh" style="max-"}
+![](../results/07_top_3_var_genes_lesion_type.png){height="45vh"}
+
+-   The same genes differ by lesion type, e.g. PI16 low in ovarian endometrioma
 :::
 :::::
 
 ## Analysis 3 part 2
 
-::::: columns
+Looking further into GSTT1 vs other genes...
+
+:::: {.columns}
+
 ::: {.column width="50%"}
-![](../results/07_gstt1_histogram.png)
+![](../results/07_gstt1_histogram.png){height="45vh"}
+
+-   GSTT1 is the only top gene (in terms of standard deviation) that is highly expressed in controls. The larger spread in patients comes from a few patients with much lower expression.
+-   It turns out low regulation IS in fact suspected to be a potential of endometriosis link (https://pmc.ncbi.nlm.nih.gov/articles/PMC4160205/)
 :::
 
 ::: {.column width="50%"}
-![](../results/07_expression_distribution_all_genes.png)
+![](../results/07_expression_distribution_all_genes.png){height="30vh"}
 
-![](../results/07_sd_diff_distribution.png)
+![](../results/07_sd_diff_distribution.png){height="30vh"}
+
+-   The top genes are rare exceptions
 :::
-:::::
+
+::::
 
 ## Results and discussion - 1/2
 
