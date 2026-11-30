@@ -24,7 +24,7 @@ Run R/00_all.qmd to execute all scripts.
 
 This project analyses and visualizes a large dataset containing gene expression from persons with and without endometriosis. It contains mRNA expression information from 115 patients and 53 controls. Samples were taken from different tissues and lesion types.
 
-The data comes from the database EndometDB: Gabriel, M., Fey, V., Heinosalo, T., Adhikari, P., Rytkönen, K., Komulainen, T., Huhtinen, K., Laajala, T. D., Siitari, H., Virkki, A., Suvitie, P., Kujari, H., Aittokallio, T., Perheentupa, A., & Poutanen, M. (2020). A relational database to identify differentially expressed genes in the endometrium and endometriosis lesions. Scientific Data, 7(1), 284. https://doi.org/10.1038/s41597-020-00623-x
+The database EndometDB comes from the following article: Gabriel, M., Fey, V., Heinosalo, T., Adhikari, P., Rytkönen, K., Komulainen, T., Huhtinen, K., Laajala, T. D., Siitari, H., Virkki, A., Suvitie, P., Kujari, H., Aittokallio, T., Perheentupa, A., & Poutanen, M. (2020). A relational database to identify differentially expressed genes in the endometrium and endometriosis lesions. Scientific Data, 7(1), 284. https://doi.org/10.1038/s41597-020-00623-x
 
 ## Declaration of AI Use
 
