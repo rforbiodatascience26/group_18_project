@@ -18,17 +18,17 @@ editor: visual
 
 ::::: columns
 ::: {.column width="50%"}
-![](../results/uterus.jpg){style="max-height: 55vh; width: auto;"}
+![](../results/uterus.jpg){style="max-height: 65vh; width: auto;"}
 
 **Background**:
 
 -   Endometriosis is a chronic, inflammatory, estrogen-driven disease
 -   Lesions (endometrium-like tissue) grow outside of the uterus.
--   The cause of endometriosis is unknown[^1]
+-   The cause of endometriosis is unknown ^[As-Sanie, S., Mackenzie, S. C., Morrison, L., Schrepf, A., Zondervan, K. T., Horne, A. W., & Missmer, S. A. (2025). Endometriosis: A Review. JAMA, 334(1), 64–78. PubMed Central. https://doi.org/10.1001/jama.2025.2975]
 :::
 
 ::: {.column width="50%"}
-![](../results/peritoneum.jpg){style="max-height: 50vh; width: auto;"}
+![](../results/peritoneum.jpg){style="max-height: 55vh; width: auto;"}
 
 **Aim**:
 
@@ -36,7 +36,6 @@ editor: visual
 :::
 :::::
 
-[^1]: As-Sanie, S., Mackenzie, S. C., Morrison, L., Schrepf, A., Zondervan, K. T., Horne, A. W., & Missmer, S. A. (2025). Endometriosis: A Review. JAMA, 334(1), 64–78. PubMed Central. https://doi.org/10.1001/jama.2025.2975
 
 ## Materials and Methods
 
@@ -53,11 +52,11 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ::::: columns
 ::: {.column width="50%"}
-![](../results/04_tissue_dist.png){style="max-height: 55vh; width: auto;"} ![](../results/04_gene_sd_histogram.png){style="max-height: 40vh; width: auto;"}
+![](../results/04_tissue_dist.png){style="max-height: 60vh; width: auto;"} ![](../results/04_gene_sd_histogram.png){style="max-height: 60vh; width: auto;"}
 :::
 
 ::: {.column width="50%"}
-![](../results/04_mean_expression_across_samples.png){style="max-height: 55vh; width: auto;"}
+![](../results/04_mean_expression_across_samples.png){style="max-height: 65vh; width: auto;"}
 :::
 :::::
 
@@ -154,7 +153,10 @@ Looking further into GSTT1 vs other genes...
 ![](../results/07_gstt1_histogram.png){height="45vh"}
 
 -   GSTT1 is the only top gene (in terms of standard deviation) that is highly expressed in controls. The larger spread in patients comes from a few patients with much lower expression.
--   It turns out low regulation IS in fact suspected to be a potential of endometriosis link ^\[Zhu, H., Bao, J., Liu, S., Chen, Q., & Shen, H. (2014). Null genotypes of GSTM1 and GSTT1 and endometriosis risk: a meta-analysis of 25 case-control studies. PloS One, 9(9), e106761. PubMed Central. https://doi.org/10.1371/journal.pone.0106761\],^\[Mashayekhi, S., Salehi, Z., Zahiri, Z., Mirzajani, E., & Shahangian, S. (2018). Correlation between serum and peritoneal fluid glutathione S-transferases T1 concentration with different stages of endometriosis. Middle East Fertility Society Journal, 23(1), 23–26. https://doi.org/10.1016/j.mefs.2017.07.003\]
+-   It turns out low regulation IS in fact suspected to be a potential of endometriosis link
+
+Zhu, H., et al. (2014). Null genotypes of GSTM1 and GSTT1 and endometriosis risk: a meta-analysis of 25 case-control studies. PloS One, 9(9), e106761. PubMed Central. https://doi.org/10.1371/journal.pone.0106761], 
+
 :::
 
 ::: {.column width="50%"}
@@ -166,6 +168,8 @@ Looking further into GSTT1 vs other genes...
 :::
 :::::
 
+
+
 ## Results and discussion - 1/2
 
 **What does the top significantly different patient genes actually do?**
@@ -176,19 +180,19 @@ In endometrium, expression in patient vs. control is very similar. The most sign
 
 In lesions, the same significant genes show up with much larger fold changes.
 
+
 | Gene symbols | Related function | Effect |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | MYH11, PDLIM3, ACTG2 | Smooth muscle proteins | Contractions and pain |
 | PTGIS, SFRP2, ASPN | Stromal/fibroblast | Stiff scar tissue |
 | C7, PTGIS, PDLIM3 | Inflammation and vasodilation | Sustain inflammation and lesions |
+
 
 Patient peritoneum genes (LPL, SCD, LEP, THRSP, GPD1, GPAM, PLIN1, G0S2)
 
 -   Related to fat cells and metabolism are downregulated compared to control
 
--   Likely artificial due to higher fat content in control sampling[^2]
-
-[^2]: Information about different genes were found on genBank (https://www.ncbi.nlm.nih.gov/genbank/) by searching on the specific gene symbols.
+-   Likely artificial due to higher fat content in control sampling ^[Information about different genes were found on genBank (https://www.ncbi.nlm.nih.gov/genbank/) by searching on the specific gene symbols.]
 
 ## Results and discussion - 2/2
 
