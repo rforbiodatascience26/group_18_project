@@ -20,9 +20,9 @@ Lesion_subtype,,,
   Missing,62 (100%),166 (50.3%),228 (58.2%)
 Plot_group,,,
   Control endometrium,38 (61.3%),0 (0%),38 (9.7%)
-  Control peritoneum,24 (38.7%),0 (0%),24 (6.1%)
-  Deep infiltrating,0 (0%),88 (26.7%),88 (22.4%)
-  Ovarian endometrioma,0 (0%),28 (8.5%),28 (7.1%)
   Patient endometrium,0 (0%),101 (30.6%),101 (25.8%)
+  Control peritoneum,24 (38.7%),0 (0%),24 (6.1%)
   Patient peritoneum,0 (0%),37 (11.2%),37 (9.4%)
   Peritoneal lesion,0 (0%),76 (23.0%),76 (19.4%)
+  Ovarian endometrioma,0 (0%),28 (8.5%),28 (7.1%)
+  Deep infiltrating,0 (0%),88 (26.7%),88 (22.4%)
