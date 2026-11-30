@@ -139,7 +139,7 @@ gene_sd_tissue <- data_long |>
     .groups = "drop"
   )
 gene_sd_tissue |> 
-  slice_head()
+  slice_head(n = 10)
 ```
 
 ```{r}
