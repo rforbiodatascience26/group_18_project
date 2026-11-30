@@ -6,8 +6,10 @@ editor: visual
 
 ## Intention
 
-input file: 03_dat_aug.tsv\
-output files: results/05_rel_expr_all_genes_hist.png, results/05_rel_expr_all_genes_hist_back_transformed.png, results/05_rel_expr_bar.png, results/05_top10_endo_grid.png, results/05_top10_peri_grid.png, results/05_lesion_all_genes_hist.png, results/05_lesion_all_genes_hist_back_transformed.png, results/05_lesion_bar.png, results/05_top10_peritoneal_lesion_grid.png, results/05_top10_ovarian_lesion_grid.png, results/05_top10_deep_lesion_grid.png
+input file: `03_dat_aug.tsv`\
+output files: `results/05_rel_expr_all_genes_hist.png, results/05_rel_expr_all_genes_hist_back_transformed.png, results/05_rel_expr_bar.png, results/05_top10_endo_grid.png, results/05_top10_peri_grid.png, results/05_lesion_all_genes_hist.png, results/05_lesion_all_genes_hist_back_transformed.png, results/05_lesion_bar.png, results/05_top10_peritoneal_lesion_grid.png, results/05_top10_ovarian_lesion_grid.png, results/05_top10_deep_lesion_grid.png`
+
+In this file we investigate which genes change the most in patient samples compared to controls, in different tissue types. All tissues use CE as the control, except patient peritoneum tissue which uses CP.
 
 ## Loading the libraries and data
 

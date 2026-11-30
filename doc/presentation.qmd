@@ -60,27 +60,26 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ::::: columns
 ::: {.column width="60%"}
-**Log2 fold change = sample expression − mean of the controls**
+**Log2 fold change = sample expression − mean of controls**
 
--   Histogram: log2 fold change of all genes.
+-   Histogram:
 
-    -   Result: sharp peak at 0, slight right skew
+    -   Result: Sharp peak at 0, right skew for endometrium, left skew for peritoneum
 
--   Top 10 genes barchart (`slice_max`):
+-   Top 10 genes barchart:
 
-    -   Endometrium 9 up, 1 down
+    -   Endometrium -> 9 genes went up
+    -   Peritoneum -> 10 genes went down
 
-    -   Peritoneum: all 10 down
-
--   Box plot: each top gene across all groups (`facet_wrap`)
+-   Box plot:
 
     -   Result: Patients are between control and lesions
 :::
 
 ::: {.column width="40%"}
-![](../results/05_rel_expr_all_genes_hist.png){style="width: 100%; max-height: 22vh;"}
+![](../results/05_rel_expr_all_genes_hist.png){style="max-height: 22vh;"}
 
-![](../results/05_rel_expr_bar.png){style="width: 100%; max-height: 22vh;"}
+![](../results/05_rel_expr_bar.png){style="max-height: 22vh;"}
 :::
 :::::
 
@@ -90,17 +89,17 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ::::: columns
 ::: {.column width="60%"}
-**Log2 fold change = lesion expression − mean of control endometrium**
+**Log2 fold change = lesion expression − mean of CE**
 
--   Histogram: log2 fold change of all genes
+-   Histogram:
 
-    -   Result: Sharp peak at 0, longer tails, right skew
+    -   Result: Sharp peak at 0, right skew, longer tails
 
--   Top 10 genes barchart (`slice_max`):
+-   Top 10 genes barchart:
 
-    -   Result: All upregulated, except 2 ovarial lesions genes
+    -   Result: All upregulated, except 2. C7, MYH11 and PDLIM3 reoccured in all 3 lesions 
 
--   Box plot: each top gene across all groups (`facet_wrap`)
+-   Box plot
 
     -   Result: Overall lesion gene expression is more similar to peritoneum than to endometrium
 :::

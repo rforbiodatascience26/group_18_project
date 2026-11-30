@@ -12,7 +12,7 @@ s244321 - AlishaGoandal
 
 ## Link to presentation
 
-<https://teaching.healthtech.dtu.dk/22100/rstudio6/files/projects/group_18_project/doc/presentation.html#/describe>
+<https://teaching.healthtech.dtu.dk/22100/rstudio6/files/projects/group_18_project/doc/presentation.html>
 
 ## How to retrieve the data
 
@@ -34,4 +34,4 @@ This project analyses and visualizes a large dataset containing gene expression 
 
 - Verification: The use of AI for conceptual understanding has been fact checked with research papers and other online sources, for a more in depth research.
 
-- Impact:
+- Impact: AI has helped us moved forward in the process when stuck on errors and help branch to other ideas. 
