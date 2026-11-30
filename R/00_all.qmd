@@ -23,48 +23,20 @@ library("broom")
 
 ## Run program
 
-Run entire project by running this file.
+Run entire project by rendering this file.
 
 ## Code
 
-```{r}
-source(purl(here("R/01_load.qmd"),
-            output = tempfile(fileext = ".R"),
-            quiet = TRUE))
-```
+{{< include 01_load.qmd >}}
 
-```{r}
-source(purl(here("R/02_clean.qmd"),
-            output = tempfile(fileext = ".R"),
-            quiet = TRUE))
-```
+{{< include 02_clean.qmd >}}
 
-```{r}
-source(purl(here("R/03_augment.qmd"),
-            output = tempfile(fileext = ".R"),
-            quiet = TRUE))
-```
+{{< include 03_augment.qmd >}}
 
-```{r}
-source(purl(here("R/04_describe.qmd"),
-            output = tempfile(fileext = ".R"),
-            quiet = TRUE))
-```
+{{< include 04_describe.qmd >}}
 
-```{r}
-source(purl(here("R/05_analysis_1.qmd"),
-            output = tempfile(fileext = ".R"),
-            quiet = TRUE))
-```
+{{< include 05_analysis_1.qmd >}}
 
-```{r}
-source(purl(here("R/06_analysis_2.qmd"),
-            output = tempfile(fileext = ".R"),
-            quiet = TRUE))
-```
+{{< include 06_analysis_2.qmd >}}
 
-```{r}
-source(purl(here("R/07_analysis_3.qmd"),
-            output = tempfile(fileext = ".R"),
-            quiet = TRUE))
-```
+{{< include 07_analysis_3.qmd >}}
