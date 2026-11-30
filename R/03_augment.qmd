@@ -1,7 +1,9 @@
 ---
 title: "03_augment"
-format: html
 editor: visual
+format:
+  html:
+    embed-resources: true
 ---
 
 ## Intention

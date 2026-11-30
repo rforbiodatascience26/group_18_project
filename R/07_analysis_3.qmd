@@ -1,30 +1,32 @@
 ---
 title: "07_analysis_3"
-format: html
 editor: visual
+format:
+  html:
+    embed-resources: true
 ---
 
 ## Intention
 
 inputfile:
 
--   02_dat_clean.tsv
+- 02_dat_clean.tsv
 
 outputfile(s):
 
--   07_top_10_var_genes_control_vs_patient_type.png
+- 07_top_10_var_genes_control_vs_patient_type.png
 
--   07_top_10_var_genes_lesion_type.png
+- 07_top_10_var_genes_lesion_type.png
 
--   07_gstt1_histogram.png
+- 07_gstt1_histogram.png
 
--   07_expression_distribution_all_genes.png
+- 07_expression_distribution_all_genes.png
 
--   07_sd_diff_distribution.png
+- 07_sd_diff_distribution.png
 
--   07_top_3_var_genes_control_vs_patient_type.png
+- 07_top_3_var_genes_control_vs_patient_type.png
 
--   07_top_3_var_genes_lesion_type.png
+- 07_top_3_var_genes_lesion_type.png
 
 ## Libraries
 
