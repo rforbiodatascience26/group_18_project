@@ -16,7 +16,7 @@ To model the difference in gene expressions between patient and control and see 
 library("tidyverse")
 library("here")
 library("broom")
-library(ggplot2)
+library("ggplot2")
 ```
 
 ## Load data
@@ -61,7 +61,8 @@ pie_maker <- function(data) {
   temp_plot <- ggplot(data, aes(
     x = "",
     y = n,
-    fill = Significance)) +
+    fill = Significance)
+    ) +
     geom_bar(
       alpha = 0.5,
       stat = "identity",
@@ -69,7 +70,14 @@ pie_maker <- function(data) {
       color="white") +
     coord_polar("y",
                 start = 0) +
-    theme_void()
+    scale_fill_manual(values = c("red3", "green4")) +
+    theme_void() + 
+    theme(
+      plot.background = element_rect(
+        fill = "white", 
+        color = FALSE
+        )
+      )
   temp_plot
 }
 ```

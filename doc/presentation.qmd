@@ -10,7 +10,7 @@ format:
     theme: dark
     width: 1920
     height: 1080
-    margin: 0.02
+    margin: 0.04
 editor: visual
 ---
 
@@ -118,7 +118,9 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ## Analysis 2 - Statistical analysis
 
-![Caption](images/table1.png){fig-align="left" width="949" .column-margin}
+![](../results/06_DI_lesion_long_summary.png){.column-margin fig-align="left" width="600"} ![](../results/06_endo_summary.png){.column-margin fig-align="left" width="600"} ![](../results/06_peri_summary.png){.column-margin fig-align="left" width="600"}
+
+![](../results/PAEP.png){.column-margin fig-align="left" width="1000"}
 
 ## Analysis 3 part 1
 
@@ -165,6 +167,8 @@ Patient peritoneum genes (LPL, SCD, LEP, THRSP, GPD1, GPAM, PLIN1, G0S2, MRAP)
 - Likely artificial due to higher fat content in control sampling
 
 ## Results and discussion - 2/2
+
+![](../results/table1.png){.column-margin fig-align="left" width="949"}
 
 ```{=html}
 <style>
