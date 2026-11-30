@@ -147,8 +147,7 @@ Spread of standard deviations shows differences not necessarily seen by looking 
 
 Looking further into GSTT1 vs other genes...
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="50%"}
 ![](../results/07_gstt1_histogram.png){height="45vh"}
 
@@ -163,8 +162,7 @@ Looking further into GSTT1 vs other genes...
 
 -   The top genes are rare exceptions
 :::
-
-::::
+:::::
 
 ## Results and discussion - 1/2
 
