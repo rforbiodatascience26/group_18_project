@@ -1,7 +1,9 @@
 ---
 title: "00_all"
-format: html
 editor: visual
+format:
+  html:
+    embed-resources: true
 ---
 
 ## Intention
@@ -17,7 +19,6 @@ library("here")
 library("readxl")
 library("knitr")
 library("broom")
-library(ggplot2)
 ```
 
 ## Run program

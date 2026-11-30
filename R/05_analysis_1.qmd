@@ -1,7 +1,9 @@
 ---
 title: "05_analysis_1: Patient, control and lesion expression"
-format: html
 editor: visual
+format:
+  html:
+    embed-resources: true
 ---
 
 ## Intention

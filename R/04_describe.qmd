@@ -1,7 +1,9 @@
 ---
 title: "04_describe"
-format: html
 editor: visual
+format:
+  html:
+    embed-resources: true
 ---
 
 ## Intention
@@ -36,7 +38,7 @@ overview_table
 
 overview_table |>
   as.data.frame() |>
-  write_csv(here("results/table1.csv"))
+  write_csv(here("results/04_table1.csv"))
 ```
 
 This graph shows the number of samples for each tissue type. We can see that the number of samples from the patient's endometrium is considerably higher than the number of samples from the patient's peritoneum, indicating an uneven distribution of samples across the two tissue types.
