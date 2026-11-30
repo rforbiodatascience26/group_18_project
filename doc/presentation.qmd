@@ -22,9 +22,15 @@ editor: visual
 
 **Background**:
 
+<<<<<<< HEAD
 - Endometriosis is a chronic, inflammatory, estrogen-driven disease
 - Lesions (endometrium-like tissue) grow outside of the uterus.
 - The cause of endometriosis is unknown [^1]
+=======
+-   Endometriosis is a chronic, inflammatory, estrogen-driven disease
+-   Lesions (endometrium-like tissue) grow outside of the uterus.
+-   The cause of endometriosis is unknown [^1]
+>>>>>>> 834ae11a061d74863818339192ce1255adcb36d4
 :::
 
 ::: {.column width="50%"}
@@ -42,12 +48,21 @@ editor: visual
 
 EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~28,000 probes across 330 patient samples and 62 control samples.
 
+<<<<<<< HEAD
 - **From probes to samples:** Average expression of probes mapping to the same gene and tissue
 - **Tidying & augmenting:** Reshaped to samples as rows, genes as variables; added clinical/tissue labels (patient/control, tissue type, lesion type)
 - **Analysis pipeline:**
   - 1: Computed control-relative expression and found the genes most different from controls
   - 2: Found out if the difference was significant
   - 3\. Looked at the spread for standard deviations in relation to subdivisions
+=======
+-   **From probes to samples:** Average expression of probes mapping to the same gene and tissue
+-   **Tidying & augmenting:** Reshaped to samples as rows, genes as variables; added clinical/tissue labels (patient/control, tissue type, lesion type)
+-   **Analysis pipeline:**
+    -   1: Computed control-relative expression and found the genes most different from controls
+    -   2: Found out if the difference was significant
+    -   3: Looked at the spread for standard deviations in relation to subdivisions
+>>>>>>> 834ae11a061d74863818339192ce1255adcb36d4
 
 ## Describe
 
@@ -128,6 +143,7 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 ![](../results/06_endo_summary.png){height="350px"}
 :::
 
+<<<<<<< HEAD
 ::: {.column width="50%"}
 ![](../results/06_peri_summary.png){height="350px"}
 :::
@@ -143,11 +159,13 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 :::
 :::::
 
+=======
+>>>>>>> 834ae11a061d74863818339192ce1255adcb36d4
 ## Analysis 3 part 1 - When patients vary more than controls
 
 Spread of standard deviations shows differences not necessarily seen by looking at the mean.
 
-- Investigating genes where the standard deviation is greater for patients than for controls
+- Investigating genes where the spread for the standard deviation is greater for patients than for controls
 
 ::::: columns
 ::: {.column width="50%"}
@@ -172,8 +190,13 @@ Looking further into GSTT1 vs other genes...
 ::: {.column width="50%"}
 ![](../results/07_gstt1_histogram.png){height="45vh"}
 
+<<<<<<< HEAD
 - GSTT1 is the only top gene (in terms of standard deviation) that is highly expressed in controls. The larger spread in patients comes from a few patients with much lower expression.
 - It turns out low regulation IS in fact suspected to be a potential of endometriosis link
+=======
+-   GSTT1 is the only top gene (in terms of standard deviation) that is highly expressed in controls. The larger spread in patients comes from a few patients with much lower expression.
+-   It turns out low regulation IS in fact suspected to be a potential of endometriosis link
+>>>>>>> 834ae11a061d74863818339192ce1255adcb36d4
 
 Zhu, H., et al. (2014). Null genotypes of GSTM1 and GSTT1 and endometriosis risk: a meta-analysis of 25 case-control studies. PloS One, 9(9), e106761. PubMed Central. https://doi.org/10.1371/journal.pone.0106761\],
 :::
@@ -207,7 +230,11 @@ Patient peritoneum genes (LPL, SCD, LEP, THRSP, GPD1, GPAM, PLIN1, G0S2)
 
 - Related to fat cells and metabolism are downregulated compared to control
 
+<<<<<<< HEAD
 - Likely artificial due to higher fat content in control sampling [^2]
+=======
+-   Likely artificial due to higher fat content in control sampling [^2]
+>>>>>>> 834ae11a061d74863818339192ce1255adcb36d4
 
 [^2]: Information about different genes were found on genBank (https://www.ncbi.nlm.nih.gov/genbank/) by searching on the specific gene symbols.
 
