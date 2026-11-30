@@ -60,7 +60,7 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ::::: columns
 ::: {.column width="60%"}
-**Log2 fold change = sample expression − mean of the controls**
+**Log2 fold change = sample expression − mean of controls**
 
 -   Histogram:
 
@@ -89,7 +89,7 @@ EndometDB: Database of log2-transformed mRNA expression of \~20,000 genes and \~
 
 ::::: columns
 ::: {.column width="60%"}
-**Log2 fold change = lesion expression − mean of control endometrium**
+**Log2 fold change = lesion expression − mean of CE**
 
 -   Histogram:
 
