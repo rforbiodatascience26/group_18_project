@@ -10,55 +10,46 @@ format:
 
 inputfile:
 
-- 02_dat_clean.tsv
+-   02_dat_clean.tsv
 
 outputfile(s):
 
-- 07_top_10_var_genes_control_vs_patient_type.png
+-   07_top_10_var_genes_control_vs_patient_type.png
 
-- 07_top_10_var_genes_lesion_type.png
+-   07_top_10_var_genes_lesion_type.png
 
-- 07_gstt1_histogram.png
+-   07_gstt1_histogram.png
 
-- 07_expression_distribution_all_genes.png
+-   07_expression_distribution_all_genes.png
 
-- 07_sd_diff_distribution.png
+-   07_sd_diff_distribution.png
 
-- 07_top_3_var_genes_control_vs_patient_type.png
+-   07_top_3_var_genes_control_vs_patient_type.png
 
-- 07_top_3_var_genes_lesion_type.png
+-   07_top_3_var_genes_lesion_type.png
 
 ## Libraries
 
 ```{r}
 #| message: False
-#| warning: False
 library("tidyverse")
 library("here")
 ```
 
-## Data analysis
-
-We want to investigate whether the data spread varies across subdivisions such as group, lesion type, etc. to see if these subdivisions may play a noticable role in the overall spread of the genes. Even though there are large differences in dataset sizes (330 vs 62 for patient vs control group for instance),
-
-To prepare for plotting we convert to long data. The data is filtered later on as seen in data analysis 1
+## Load data
 
 ```{r}
 #| message: False
+#| warning: False
 data_aug <- read_tsv(here("data/03_dat_aug.tsv"))
+data_long <- read_tsv(here("data/03_dat_long.tsv"))
 ```
 
-```{r}
-data_aug
-```
+## Data analysis
 
-```{r}
-data_long <- data_aug |>
-  pivot_longer(cols = -c(Sample, Tissue_type, Group, Tissue, Lesion_type, Lesion_subtype, Plot_group),
-               names_to = "Gene",
-               values_to = "Expression")
-data_long
-```
+We want to investigate whether or not the data spread varies across subdivisions such as group, lesion type, etc. to see if these subdivisions may play a noticeable role in the overall spread of the genes. Even though there are large differences in dataset sizes (330 vs 62 for patient vs control group for instance),
+
+To perform the intended plotting, we utilise long data.
 
 Lesions don't have control groups. Therefore, we skip looking at these for now and retrieve relevant cols and std_devs for each group and tissue
 
@@ -74,16 +65,17 @@ sd_table
 We then prepare the std_devs for plotting
 
 ```{r}
-# shouldn't run more than once. therefore seperate coding block
+# shouldn't run more than once. therefore seperate coding block from before
 sd_table <- sd_table |> 
-  pivot_wider(names_from = Group, values_from = std_dev)
+  pivot_wider(names_from = Group,
+              values_from = std_dev)
 sd_table
 ```
 
 Now, we select the top 10 genes with the largest difference where patietns vary more than control groups and plot their expression for each group.
 
 ```{r}
-# top genes accordiing to standard deviation
+# top 10 genes accordiing to standard deviation
 top_var_genes <- sd_table |>
   mutate(std_dev_diff = Patient - Control) |>  # only positive when patients vary more than controls
   group_by(Tissue) |>
@@ -94,8 +86,7 @@ top_var_genes <- sd_table |>
 # combining into ont table beofre comparing groups
 data_long |>        
   semi_join(top_var_genes, join_by(Gene, Tissue)) |>
-  ggplot(aes
-         (x = Group,
+  ggplot(aes(x = Group,
           y = Expression, 
           colour = Group)) +
   geom_jitter(width = 0.15, 
@@ -112,11 +103,11 @@ ggsave(here("results/07_top_10_var_genes_control_vs_patient.png"),
        height = 5)
 ```
 
-This further visualises that some patient groups vary more than their respective control group counter parts. It however also highlights an interesting gene - GSTT1 in peretonium - which isn't just signficiant in terms of differences in spread but also in terms of the direction of displacement. It's worth noting that FOSB is the only gene that appears as a top gene in terms of standard deviation in both endometrium and peritoneum.
+This further visualises, that some patient groups vary more than their respective control group counterparts. It however also highlights an interesting gene - GSTT1 in peritonium - which isn't just significant in terms of differences in spread but also in terms of the direction of displacement. It's also worth noting that FOSB is the only gene that appears as a top gene in terms of standard deviation in both endometrium and peritoneum.
 
-This goes against the two tendencies otherwise seen of either a spread-out dataset or a the a low expression in the controll groups. Why this is the case for this specific gene, is outside our biological knowledge but would be worth exploring perhaps by devling into whether or not a genotypic difference is to be expected.
+This goes against the two tendencies otherwise seen of either a spread-out dataset or a the a low expression in the control groups.
 
-The data above still doesn't tell us anything about the lesions however. As the lesions are only present in patients, they can't be compared against a control counterpart. Investigating these lesions for the same genes would also be of interest in particular in comparison to their expression levels in perotonium and endometrium.
+The data above still doesn't tell us anything about the lesions however. As the lesions are only present in patients, they can't be compared against a control counterpart. Investigating these lesions for the same genes would also be of interest in particular in comparison to their expression levels in peritonium and endometrium.
 
 Luckily, we can look at another parameter, "lesion type", which we expect to be missing missing in both endometrium and peritoneum tissue samples. We double check this claim below to be 100% sure.
 
@@ -124,9 +115,7 @@ Luckily, we can look at another parameter, "lesion type", which we expect to be 
 data_aug |> count(Tissue, Tissue_type, Lesion_type, Plot_group)
 ```
 
-As the peritoneum isn't to be seen and page 2 doesn't work but one can press "Show in New Window" to visualise.
-
-As all the Lesion_type values were found to be lesion-specific (other tissues had a corresponding lesion type of NA), we are now sure that we can only look at lesions when comparing lesion types
+As all the Lesion_type values were found to be lesion-specific (as excpected neither endometrium nor peritonium had any corresponding Lesion_type values as evident by the NA-values), we are now sure that we can only look at lesions when comparing lesion types
 
 ```{r}
 data_long |>
@@ -157,15 +146,17 @@ ggsave(here("results/07_top_10_var_genes_lesion_type.png"),
        height = 5)
 ```
 
-These diagrams show differing cases both inter- and entercategorically in terms of tissues. For example PCP4 is seen to be much more expressed in deep infiltrating lesions than in ovarian endometrioma. Generally overian endometrioma seems tio follow endometrium and perotoneal lesions follow peritonium as to be expected, whereas other tendencies are harder to spot. As an example, AMRH2 is shown to be highly expressed only in ovarian endometrioma, whereas PCP4 is highly expressed in both deep infiltrating lesions and peritoneal lesions. We assume that this reflects anatomic differences rather than contamination, as different genes of course play varying roles across different types of skin tissue as they partake in differing biological processes.
+These diagrams show differing cases both inter- and enter-categorically in terms of tissues. For example PCP4 is seen to be much more expressed in deep infiltrating lesions than in ovarian endometrioma. Generally ovarian endometrioma seems to follow endometrium and peritoneal lesions follow peritoneum as to be expected, whereas other tendencies are harder to spot. As an example, AMRH2 is shown to be highly expressed only in ovarian endometrioma, whereas PCP4 is highly expressed in both deep infiltrating lesions and peritoneal lesions. We assume that this reflects anatomic differences rather than contamination, as different genes of course play varying roles across different types of skin tissue as they partake in differing biological processes.
 
-Some cases do stand out. For instance, GAGE2E has a noticably low expression across the board. The gene which stood out the most to us, however, continues to be GSTT1 so we made a histogram to investigate the divergence from earlier furhter.
+Some cases do stand out. For instance, GAGE2E has a noticeably low expression across the board. The gene which stood out the most to us, however, continues to be GSTT1 so we made a histogram to investigate the divergence from earlier further.
 
 ```{r}
 data_long |>
   filter(Gene == "GSTT1") |>
   ggplot(aes(x = Expression)) +
-  geom_histogram(bins = 50, fill = "Blue", colour = "Navy blue") +
+  geom_histogram(bins = 50,
+                 fill = "Blue",
+                 colour = "Navy blue") +
   labs(title = "Distribution of GSTT1 for each group",
        x = "GSTT1 expression (log2)",
        y = "Amount of samples") +
@@ -177,7 +168,7 @@ ggsave(here("results/07_gstt1_histogram.png"),
        height = 6)
 ```
 
-Even with these hisotgrams show roughly two tops for all histograms aside fro patient peritonium rather than schew or symmetry. Here in particular, it's especially worth noting thath it's the proportion of low samples that is worth noting rather than the amount due to the low sample size. The gene made us interested in the general schew of all genes which we then investigated.
+Even with these histograms show roughly two tops for all histograms aside fro patient peritoneum rather than skew or symmetry. Here in particular, it's especially worth noting the low sample size in some datasets. It's the proportions of each group we find interesting for each respective group rather than the amount of samples in each. The gene made us interested in the general skew of all genes which we then investigated.
 
 ```{r}
 data_long |>
@@ -194,14 +185,15 @@ ggsave(here("results/07_expression_distribution_all_genes.png"),
        height = 6)
 ```
 
-The general tendency however is a consistent and noticeable right-schew, meaning that few genes have high expression levels.
+The general tendency however is a consistent and noticeable right-skew, meaning that few genes have high expression levels.
 
-Finally, we created a histogram of the distribution of the standard deviations for all genes to try and deduce if the initial diagrams show a general trend in terms of distriburion or our scope with the top genes was too narrow to play a significant role
+Finally, we created a histogram of the distribution of the standard deviations for all genes to try and deduce if the initial diagrams show a general trend in terms of distribution or our scope with the top genes was too narrow to play a significant role
 
 ```{r}
 sd_table |>
   mutate(std_dev_diff = Patient - Control) |>
-  ggplot(aes(x = std_dev_diff)) +
+  ggplot(aes(
+    x = std_dev_diff)) +
   geom_histogram(bins = 100) +
   facet_wrap(~ Tissue) +
   labs(title = "Difference in expression spread between patients and controls, all genes",
@@ -220,14 +212,13 @@ This shows that although there are rare exceptions - investigated before - most 
 
 ## Scrapped ideas
 
-It's worth noting that we also tried looking at subtypes but were ulitmately chose not to use it. They are still subdivisions which could be worth diving into but with the limited scope of the presentation we prioritized clear slides. The output can been below.
+It's worth noting that we also tried looking at subtypes but were ultimately chose not to use it. They are still subdivisions which could be worth diving into but with the limited scope of the presentation we prioritized clear slides. The output can been below.
 
 ```{r}
 data_long |>
   filter(Tissue == "Lesion") |>
   semi_join(top_var_genes |> distinct(Gene), join_by(Gene)) |>
-  mutate(Lesion_subtype = fct_relevel(Lesion_subtype,
-        "Bladder", "Intestinal", "Rectovaginal", "Sacrouterine ligament unknown", "Red", "White", "Black")) |>
+  mutate(Lesion_subtype = fct_relevel(Lesion_subtype, "Bladder", "Intestinal", "Rectovaginal", "Sacrouterine ligament unknown", "Red", "White", "Black")) |>
   ggplot(aes(x = Lesion_subtype, 
              y = Expression, 
              colour = Lesion_subtype)) +
@@ -257,16 +248,15 @@ data_aug |>
 
 This means that all NA values correspond to ovarian endometrioma. Still with this in mind, it's difficult to gather more information than previously shown and we chose to rely more on previous graphs from data analysis
 
-## Cut down graphs for presentation
+## Graphs reduced in size for better visual representation on slides
 
 ```{r}
-# top genes accordiing to standard deviation
+# top 3 genes accordiing to standard deviation
 top_var_genes <- sd_table |>
   mutate(std_dev_diff = Patient - Control) |>  # only positive when patients vary more than controls
   group_by(Tissue) |>
   slice_max(std_dev_diff, n = 3) |>
   ungroup()
-
 
 # combining into ont table beofre comparing groups
 data_long |>        
@@ -294,13 +284,8 @@ data_long |>
   filter(Tissue == "Lesion") |>
   semi_join(top_var_genes |> distinct(Gene), join_by(Gene)) |>
   mutate(
-    Gene = fct_relevel(Gene,
-                       "C7",
-                       "FOSB",
-                       "PI16",
-                       "EGR2",
-                       "GSTT1",
-                       "NR4A2")) |>
+    Gene = fct_relevel(Gene, "C7", "FOSB", "PI16",
+                       "EGR2", "GSTT1","NR4A2")) |>
   ggplot(aes(x = Lesion_type, 
              y = Expression, 
              colour = Lesion_type)) +
