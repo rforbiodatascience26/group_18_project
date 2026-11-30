@@ -12,7 +12,7 @@ s244321 - AlishaGoandal
 
 ## Link to presentation
 
-TBD
+<https://teaching.healthtech.dtu.dk/22100/rstudio6/files/projects/group_18_project/doc/presentation.html#/describe>
 
 ## How to retrieve the data
 
@@ -32,7 +32,6 @@ This project analyses and visualizes a large dataset containing gene expression 
 
 - Scope: AI has been used for some parts of this project. Rather than generating code, AI has been used to find functions we could use in our code and to help with troubleshooting. It has also been used for conceptual understanding and gathering knowledge and sources to further investigate, but has not been used to do the more in depth research about endometriosis and its related genes.
 
-- Verification: The use of AI for conceptual understanding has been fact checked with research papers and other online sources, for a more in depth research. 
+- Verification: The use of AI for conceptual understanding has been fact checked with research papers and other online sources, for a more in depth research.
 
-- Impact:  
-
+- Impact:
