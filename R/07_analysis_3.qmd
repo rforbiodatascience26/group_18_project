@@ -42,7 +42,7 @@ sd_table <- data_long |>
 sd_table
 ```
 
-Prepare for std_devs for plotting
+We then prepare the std_devs for plotting
 
 ```{r}
 # shouldn't run more than once. therefore seperate coding block
@@ -51,7 +51,7 @@ sd_table <- sd_table |>
 sd_table
 ```
 
-Select the top 10 genes with the largest difference where patietns vary more than control groups and plot their expression for each group .
+Now, we select the top 10 genes with the largest difference where patietns vary more than control groups and plot their expression for each group.
 
 ```{r}
 # top genes accordiing to standard deviation
@@ -77,10 +77,12 @@ data_long |>
        y = "Expression (log2)") +
   theme_bw() 
 
-ggsave(here("results/07_top_var_genes_control_vs_patient.png"),
+ggsave(here("results/07_top_10_var_genes_control_vs_patient.png"),
        width = 12,
        height = 6)
 ```
+
+Top 3 highlighted below to make it easier to see at the live presentation
 
 This further visualises that some patient groups vary more than their respective control group counter parts. It however also highlights an interesting gene - GSTT1 in peretonium - which isn't just signficiant in terms of differences in spread but also in terms of the direction of displacement.
 
@@ -101,6 +103,28 @@ data_aug |> count(Tissue, Tissue_type, Lesion_type, Plot_group) |> filter(Tissue
 ```
 
 As all the Lesion_type values were found to be lesion-specific (other tissues had a corresponding lesion type of NA), we are now sure that we can only look at lesions when comparing lesion types
+
+```{r}
+data_long |>
+  filter(Tissue == "Lesion") |>
+  semi_join(top_var_genes |> distinct(Gene), join_by(Gene)) |>
+  ggplot(aes(x = Lesion_type, 
+             y = Expression, 
+             colour = Lesion_type)) +
+  geom_jitter(width = 0.15,
+              height = 0) +
+labs(title = "Lesion expression of top 10 genes more variable in patients than controls",
+     subtitle = "Genes selected in endometrium and peritoneum, shown here in lesion samples only",
+     y = "Expression (log2)",
+     colour = "Lesion type") +
+  facet_wrap(~ Gene, scales = "free_y") +
+  scale_x_discrete(labels = NULL) + # AI was used to help me get rid of labels here. 
+  theme_bw()
+
+ggsave(here("results/07_top_10_var_genes_lesion_type.png"),
+       width = 12,
+       height = 6)
+```
 
 ```{r}
 data_long |>
@@ -181,3 +205,73 @@ ggsave(here("results/07_sd_diff_distribution.png"),
 ```
 
 This shows that although there are rare exceptions - investigated before - most genes vary equally in patients and control groups for both endometrium and peritoneum, as the vast majority of genes are centered around 0 - meaning minor differences in standard deviation for patients and control groups.
+
+## Cut down graphs for presentation
+
+```{r}
+# top genes accordiing to standard deviation
+top_var_genes <- sd_table |>
+  mutate(std_dev_diff = Patient - Control) |>  # only positive when patients vary more than controls
+  group_by(Tissue) |>
+  slice_max(std_dev_diff, n = 3) |>
+  ungroup()
+
+
+# combining into ont table beofre comparing groups
+data_long |>        
+  semi_join(top_var_genes, join_by(Gene, Tissue)) |>
+  ggplot(aes
+         (x = Group,
+          y = Expression, 
+          colour = Group)) +
+  geom_jitter(width = 0.15, 
+              height = 0) + 
+  facet_wrap(Tissue ~ Gene, scales = "free_y") +
+  labs(title = "Expression of the top 10 genes with higher spread in patients than controls",
+       subtitle = "Ranked by difference in standard deviation (patient - control) for each tissue",
+       y = "Expression (log2)") +
+  theme_bw() 
+
+ggsave(here("results/07_top_3_var_genes_control_vs_patient.png"),
+       width = 12,
+       height = 6)
+```
+
+```{r}
+# top genes accordiing to standard deviation
+top_var_genes <- top_var_genes|>
+  mutate(
+    Gene = factor(
+      Gene,
+      levels = c(
+        "C7",
+        "FOSB",
+        "PI16",
+        "EGR2",
+        "GSTT1",
+        "NR4A2"
+      )
+    )
+  )
+
+
+data_long |>
+  filter(Tissue == "Lesion") |>
+  semi_join(top_var_genes |> distinct(Gene), join_by(Gene)) |>
+  ggplot(aes(x = Lesion_type, 
+             y = Expression, 
+             colour = Lesion_type)) +
+  geom_jitter(width = 0.15,
+              height = 0) +
+labs(title = "Lesion expression of top 10 genes more variable in patients than controls",
+     subtitle = "Genes selected in endometrium and peritoneum, shown here in lesion samples only",
+     y = "Expression (log2)",
+     colour = "Lesion type") +
+  facet_wrap(~ Gene, scales = "free_y") +
+  scale_x_discrete(labels = NULL) + 
+  theme_bw()
+
+ggsave(here("results/07_top_3_var_genes_lesion_type.png"),
+       width = 12,
+       height = 6)
+```
