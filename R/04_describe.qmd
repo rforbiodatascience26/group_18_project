@@ -56,10 +56,13 @@ tissue_dist <- data_aug |>
   scale_fill_manual(values = c(
     "blue", "blue",
     "red", "red",
-    "coral", "purple", "goldenrod"
+    "purple", "purple", "purple"
   )) +
   theme(
-    axis.text.x = element_text(angle = 45, hjust = 1)
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 12, color = "black"),
+    axis.title.y = element_text(size = 14, face = "bold"),
+    axis.title.x = element_text(size = 14, face = "bold"), 
+    plot.title = element_text(size = 18, face = "bold")
   ) +
   labs(
     title = "Sample distribution across tissue types",
@@ -95,14 +98,19 @@ mean_expression_across_samples <- sample_stats |>
   geom_boxplot(fill = "red") +
   geom_jitter(width = 0.15, alpha = 0.4) +
   theme_classic() +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1)
-  ) +
   labs(
     title = "Mean gene expression across samples",
     x = "Tissue type",
     y = "Mean expression per sample"
-  )
+  ) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 12, color = "black"),
+    axis.title.y = element_text(size = 14, face = "bold"),
+    axis.title.x = element_text(size = 14, face = "bold"), 
+    plot.title = element_text(size = 18, face = "bold")
+  ) 
+
+
 ggsave(here("results/04_mean_expression_across_samples.png"),
        plot = mean_expression_across_samples,
        width = 8,
@@ -149,12 +157,19 @@ gene_sd_histogram <- gene_sd_tissue |>
     fill = "blue",
     color = "white"
   ) +
+  coord_cartesian(xlim = c(0, 1.5)) +
   theme_classic() +
   labs(
     title = "Distribution of within-tissue gene expression variability",
     x = "Standard deviation",
     y = "Number of gene-tissue combinations"
-  )
+  ) + 
+  theme(
+    axis.text.x = element_text(size = 12, color = "black"),
+    plot.title = element_text(size = 17, face = "bold"),
+    axis.title.y = element_text(size = 14, face = "bold"),
+    axis.title.x = element_text(size = 14, face = "bold"),
+    )
 ggsave(here("results/04_gene_sd_histogram.png"),
        plot = gene_sd_histogram,
        width = 8,
